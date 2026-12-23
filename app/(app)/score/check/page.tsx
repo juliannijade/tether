@@ -29,10 +29,11 @@ export default function Check() {
         {dimensions.map((_, n) => <span key={n} className={n <= i ? "done" : ""} />)}
       </div>
 
-      <span className="draft-tag">Draft question · {dimensions[i].label}</span>
-      <h1 className="title question">{dimensions[i].question}</h1>
+      {/* key={i} re-mounts these on each question so they animate in again */}
+      <span key={`tag-${i}`} className="draft-tag">Draft question · {dimensions[i].label}</span>
+      <h1 key={`q-${i}`} className="title question">{dimensions[i].question}</h1>
 
-      <div className="stack" role="radiogroup" aria-label="Choose one answer">
+      <div key={`a-${i}`} className="stack" role="radiogroup" aria-label="Choose one answer">
         {scale.map((label, n) => (
           <button
             key={label}

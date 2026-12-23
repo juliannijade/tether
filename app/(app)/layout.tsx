@@ -1,4 +1,5 @@
 import Nav from "@/components/Nav";
+import PageTransition from "@/components/PageTransition";
 import HelpLink from "@/components/HelpLink";
 import { TetherMark } from "@/components/TetherLogo";
 
@@ -13,7 +14,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <HelpLink />
           </div>
         </header>
-        <main className="app-content">{children}</main>
+        <main className="app-content"><PageTransition>{children}</PageTransition></main>
       </div>
     </div>
   );
