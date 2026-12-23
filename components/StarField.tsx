@@ -33,7 +33,7 @@ function makeStars(count: number): Star[] {
   });
 }
 
-const stars = makeStars(90);
+const stars = makeStars(150);
 
 export default function StarField() {
   return (
