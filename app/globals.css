@@ -52,9 +52,29 @@ ul, ol { list-style: none; }
   border-radius: 999px; font-weight: 600; font-size: 1rem;
   transition: transform 0.15s ease, opacity 0.2s ease;
 }
-.btn-primary { background: linear-gradient(#34323a, #141317); color: #fff; box-shadow: 0 10px 20px rgba(20, 19, 23, 0.2); }
+.btn-primary {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(#34323a, #141317); color: #fff;
+  box-shadow: 0 10px 20px rgba(20, 19, 23, 0.2), 0 0 0 1px rgba(185, 168, 245, 0);
+  transition: transform 0.25s ease, box-shadow 0.35s ease, text-shadow 0.35s ease, color 0.35s ease, opacity 0.2s ease;
+}
+/* Soft light sheen that sweeps across the button on hover */
+.btn-primary::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(201, 188, 255, 0.22) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform 0.7s ease;
+}
+/* Hover (and keyboard focus): lavender glow on the text, a faint purple halo, gentle lift */
+.btn-primary:hover:not(:disabled), .btn-primary:focus-visible {
+  transform: translateY(-2px);
+  color: #f6f2ff;
+  text-shadow: 0 0 6px rgba(214, 203, 255, 0.95), 0 0 16px rgba(185, 168, 245, 0.75), 0 0 28px rgba(150, 128, 235, 0.45);
+  box-shadow: 0 14px 28px rgba(20, 19, 23, 0.22), 0 0 0 1px rgba(185, 168, 245, 0.4), 0 10px 32px rgba(111, 91, 208, 0.35);
+}
+.btn-primary:hover:not(:disabled)::after, .btn-primary:focus-visible::after { transform: translateX(120%); }
+.btn-primary:active:not(:disabled) { transform: translateY(0); transition-duration: 0.1s; }
 .btn-secondary { background: #fff; box-shadow: var(--soft-shadow); }
-.btn-primary:hover:not(:disabled), .btn-secondary:hover { transform: translateY(-1px); }
+.btn-secondary:hover { transform: translateY(-1px); }
 .btn-primary:disabled, .btn-primary[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; box-shadow: none; pointer-events: none; }
 .btn-link { color: var(--purple-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
 .back {
