@@ -7,8 +7,8 @@ import Marquee from "@/components/Marquee";
 export default function Welcome() {
   return (
     <div className="welcome-page">
+      <Marquee />
       <main className="welcome">
-        <div className="welcome-help"><HelpLink /></div>
         <div className="welcome-visual" aria-hidden>
           <Mascot className="tether-art" />
         </div>
@@ -22,7 +22,8 @@ export default function Welcome() {
           <p className="welcome-note">This is a prototype. Nothing you enter is saved.</p>
         </div>
       </main>
-      <Marquee />
+      {/* Floats in the bottom-right corner, always reachable */}
+      <div className="welcome-help"><HelpLink /></div>
     </div>
   );
 }
