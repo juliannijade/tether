@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import HelpLink from "@/components/HelpLink";
+import { TetherMark } from "@/components/TetherLogo";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -7,7 +8,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <Nav />
       <div className="app-main">
         <header className="app-header">
-          <span className="app-header-brand">TETHER</span>
+          <span className="app-header-brand"><TetherMark size={22} /><span>TETHER</span></span>
           <HelpLink />
         </header>
         <main className="app-content">{children}</main>
