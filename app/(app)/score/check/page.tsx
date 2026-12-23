@@ -15,7 +15,7 @@ export default function Check() {
   const last = i === dimensions.length - 1;
 
   return (
-    <div className="page">
+    <div className="page single">
       <div className="flow-top">
         {i === 0 ? (
           <Link href="/score" className="back">← Back</Link>

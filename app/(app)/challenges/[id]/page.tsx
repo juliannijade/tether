@@ -34,13 +34,11 @@ export default function ChallengeDetail() {
       </div>
 
       {stage === "intro" && (
-        <>
-          <div className="panel">
-            <p className="body">Go at your own pace. When you have done it, come back and reflect for a moment.</p>
-            <p className="small">No photos, proof or public posting needed.</p>
-          </div>
+        <div className="panel">
+          <p className="body">Go at your own pace. When you have done it, come back and reflect for a moment.</p>
+          <p className="small">No photos, proof or public posting needed.</p>
           <button className="btn-primary" onClick={() => setStage("reflect")}>I did it</button>
-        </>
+        </div>
       )}
 
       {stage === "reflect" && (
@@ -69,17 +67,15 @@ export default function ChallengeDetail() {
       )}
 
       {stage === "thanks" && feeling && (
-        <>
+        <div className="stack">
           <div className="callout warm">
             <strong>Thanks for reflecting.</strong>
             <p>{replies[feeling]}</p>
           </div>
           <SupportNudge />
-          <div className="stack">
-            <Link href="/journey" className="btn-primary">See my journey</Link>
-            <Link href="/challenges" className="btn-secondary">Try another challenge</Link>
-          </div>
-        </>
+          <Link href="/journey" className="btn-primary">See my journey</Link>
+          <Link href="/challenges" className="btn-secondary">Try another challenge</Link>
+        </div>
       )}
     </div>
   );

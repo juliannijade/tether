@@ -38,10 +38,6 @@ export default function Score() {
         <p className="small">This is a self-reflection, not a diagnosis.</p>
       </section>
 
-      <Link href="/score/check" className="btn-primary">
-        {isSample ? "Take the 4-question check-in" : "Retake the check-in"}
-      </Link>
-
       <section className="callout warm">
         <strong>What this score is not</strong>
         <ul className="bullets">
@@ -51,6 +47,10 @@ export default function Score() {
           <li>Not something your university sees or uses to judge you</li>
         </ul>
       </section>
+
+      <Link href="/score/check" className="btn-primary">
+        {isSample ? "Take the 4-question check-in" : "Retake the check-in"}
+      </Link>
 
       <p className="small">
         The final HCS should be developed using established social connection, loneliness and social support

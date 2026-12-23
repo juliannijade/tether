@@ -42,7 +42,7 @@ export default function Home() {
       </Link>
 
       <h2 className="h2">Explore TETHER</h2>
-      <ul className="grid">
+      <ul className="grid full">
         {features.map((f) => (
           <li key={f.href}>
             <Link href={f.href} className="tile">

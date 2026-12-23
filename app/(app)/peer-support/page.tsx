@@ -39,7 +39,7 @@ export default function PeerSupport() {
 
       <button className="btn-primary" disabled>Request support (planned)</button>
 
-      <div className="callout">
+      <div className="callout full">
         <p>Need help now? Urgent support contacts are available anytime, no sign-up needed.</p>
         <Link href="/support" className="btn-link">See support contacts</Link>
       </div>

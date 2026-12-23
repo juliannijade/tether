@@ -8,8 +8,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <Nav />
       <div className="app-main">
         <header className="app-header">
-          <span className="app-header-brand"><TetherMark size={22} /><span>TETHER</span></span>
-          <HelpLink />
+          <div className="app-header-inner">
+            <span className="app-header-brand"><TetherMark size={22} /><span>TETHER</span></span>
+            <HelpLink />
+          </div>
         </header>
         <main className="app-content">{children}</main>
       </div>

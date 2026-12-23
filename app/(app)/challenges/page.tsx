@@ -32,16 +32,20 @@ export default function Challenges() {
         ))}
       </div>
 
-      <ul className="stack">
+      <ul className="grid full">
         {list.map((c) => (
           <li key={c.id}>
-            <Link href={`/challenges/${c.id}`} className="card-link">
-              <div>
-                <strong className="h3">{c.title}</strong>
-                <p className="small">{c.text}</p>
-                <p className="meta">{c.minutes} minutes · {c.tag}</p>
+            <Link href={`/challenges/${c.id}`} className="card">
+              <div className="card-top">
+                <span className="tag">{c.tag}</span>
+                {done[c.id] && <span className="badge-planned on">Done</span>}
               </div>
-              {done[c.id] ? <span className="badge-planned on">Done</span> : <span aria-hidden>→</span>}
+              <strong className="h3">{c.title}</strong>
+              <p className="small">{c.text}</p>
+              <div className="card-foot">
+                <span className="meta">{c.minutes} minutes</span>
+                <span className="card-cta">{done[c.id] ? "View" : "Start"} →</span>
+              </div>
             </Link>
           </li>
         ))}

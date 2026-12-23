@@ -22,25 +22,23 @@ export default function Campus() {
         ))}
       </div>
 
-      <ul className="stack">
+      <ul className="grid full">
         {shown.map((t) => (
-          <li key={t} className="card-link">
-            <div>
-              <span className="meta">{t}</span>
-              <strong className="h3">Sample activity</strong>
-              <p className="small">Name, host, date and place <span className="pending">[to be confirmed]</span></p>
-            </div>
+          <li key={t} className="card">
+            <div className="card-top"><span className="tag">{t}</span></div>
+            <strong className="h3">Sample activity</strong>
+            <p className="small">Name, host, date and place <span className="pending">[to be confirmed]</span></p>
           </li>
         ))}
+        {/* Fills the last grid slot so the row doesn't end with a gap. */}
+        <li className="card card-soft">
+          <div className="card-top"><span className="badge-planned">Planned</span></div>
+          <strong className="h3">Host your own activity</strong>
+          <p className="small">
+            Later, students and accredited organizations could host activities, subject to moderation and safety requirements.
+          </p>
+        </li>
       </ul>
-
-      <div className="callout">
-        <strong>Hosting your own activity</strong>
-        <span className="badge-planned">Planned</span>
-        <p className="small">
-          Later, students and accredited organizations could host activities, subject to moderation and safety requirements.
-        </p>
-      </div>
     </div>
   );
 }

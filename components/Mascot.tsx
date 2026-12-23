@@ -11,19 +11,23 @@ export default function Mascot({ className }: { className?: string }) {
         </linearGradient>
       </defs>
 
+      {/* Everything except the ground glow floats gently. */}
+      <g className="mascot-bob">
       {/* sparkles, droplet and motion marks */}
       <path d="M40 90 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5Z" fill="#fff" opacity="0.9" />
       <path d="M268 262 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z" fill="#fff" opacity="0.8" />
       <path d="M130 30 q12 -14 22 0 q-4 12 -11 12 q-9 0 -11 -12Z" fill="#e3dcff" stroke={line} strokeWidth="3" />
-      <path d="M250 64 l12 -10 M262 84 l16 -4" stroke={line} strokeWidth="6" strokeLinecap="round" />
+      <path className="mascot-marks" d="M250 64 l12 -10 M262 84 l16 -4" stroke={line} strokeWidth="6" strokeLinecap="round" />
 
       {/* ring, back half */}
       <g transform="rotate(-14 160 195)">
         <ellipse cx="160" cy="195" rx="118" ry="34" fill="none" stroke="#b3a4f0" strokeWidth="12" />
       </g>
 
-      {/* waving arm (behind body) */}
-      <ellipse cx="258" cy="140" rx="22" ry="38" transform="rotate(28 258 140)" fill="url(#mascot-body)" stroke={line} strokeWidth="4" />
+      {/* waving arm (behind body). The outer group swings around the shoulder at about (242, 170). */}
+      <g className="mascot-wave">
+        <ellipse cx="258" cy="140" rx="22" ry="38" transform="rotate(28 258 140)" fill="url(#mascot-body)" stroke={line} strokeWidth="4" />
+      </g>
 
       {/* body */}
       <path
@@ -49,9 +53,10 @@ export default function Mascot({ className }: { className?: string }) {
         <path d="M42 195 A118 34 0 0 0 278 195" fill="none" stroke="#9c8bea" strokeWidth="12" strokeLinecap="round" />
         <circle cx="160" cy="229" r="14" fill="#e3dcff" stroke={line} strokeWidth="4" />
       </g>
+      </g>
 
       {/* ground glow */}
-      <ellipse cx="160" cy="300" rx="78" ry="8" fill="none" stroke="#b3a4f0" strokeWidth="3" opacity="0.7" />
+      <ellipse className="mascot-glow" cx="160" cy="300" rx="78" ry="8" fill="none" stroke="#b3a4f0" strokeWidth="3" opacity="0.7" />
     </svg>
   );
 }

@@ -16,7 +16,7 @@ export default function Circles() {
         4–8 people, so everyone gets a chance to take part.
       </p>
 
-      <ul className="grid">
+      <ul className="grid four full">
         {circles.map((c) => {
           const on = mine.includes(c.id);
           return (

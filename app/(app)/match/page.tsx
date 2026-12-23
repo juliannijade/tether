@@ -17,14 +17,20 @@ export default function Match() {
       </p>
 
       {match === "off" ? (
-        <section className="panel">
-          <h2 className="h2">Match is off</h2>
-          <ul className="bullets">
-            <li>It is opt-in. You can turn it off anytime.</li>
-            <li>Messaging opens only when both of you accept.</li>
-          </ul>
-          <button className="btn-primary" onClick={() => setMatch("on")}>Turn on TETHER Match</button>
-        </section>
+        <>
+          <section className="panel">
+            <h2 className="h2">Match is off</h2>
+            <p className="body">Turn it on to see a sample connection suggestion.</p>
+            <button className="btn-primary" onClick={() => setMatch("on")}>Turn on TETHER Match</button>
+          </section>
+          <section className="callout">
+            <strong>How Match works</strong>
+            <ul className="bullets">
+              <li>It is opt-in. You can turn it off anytime.</li>
+              <li>Messaging opens only when both of you accept.</li>
+            </ul>
+          </section>
+        </>
       ) : (
         <>
           <section className="panel">
@@ -43,6 +49,9 @@ export default function Match() {
               <strong>Why you might connect</strong>
               <p className="body">{m.why}</p>
             </div>
+          </section>
+
+          <section className="panel">
             <div className="callout warm">
               <strong>Suggested first activity</strong>
               <p>{m.activity}</p>
