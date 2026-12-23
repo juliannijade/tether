@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useAppState } from "@/components/AppState";
 import SupportNudge from "@/components/SupportNudge";
 import { challenges, circles, monthlyReport as r } from "@/lib/data";
@@ -58,7 +59,11 @@ export default function Journey() {
       <section className="panel">
         <h2 className="h2">This visit</h2>
         {doneList.length === 0 && myCircles.length === 0 ? (
-          <p className="body">Nothing yet. Try a challenge, then come back here to see your reflection.</p>
+          <div className="empty-state">
+            <span className="icon" aria-hidden>✦</span>
+            <p className="body">Nothing yet. Try a challenge, then come back here to see your reflection.</p>
+            <Link href="/challenges" className="btn-link">Browse challenges</Link>
+          </div>
         ) : (
           <ul className="stack">
             {doneList.map((c) => (
