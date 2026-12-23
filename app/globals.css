@@ -217,13 +217,38 @@ ul, ol { list-style: none; }
 }
 .tile strong { font-family: var(--heading); }
 .tile .chip { justify-self: start; margin-top: 6px; }
-a.tile:hover, .card-link:hover { box-shadow: var(--shadow); }
+.card-link:hover { box-shadow: var(--shadow); }
+
+/* ---------- Box hover lift (same on every feature screen) ----------
+   Applies to: main cards and info boxes on each screen, grid tiles/cards (Home, Challenges, Circles, Campus),
+   and support contacts. Skipped: cards with a text box (so they don't move while typing)
+   and boxes nested inside another box (so they don't double-lift). */
+:is(
+  .page > .panel, .page > .callout, .page > .challenge-card, .page > .stack > .callout,
+  .grid > li > .tile, .grid > li > .card, .grid > li.tile, .grid > li.card,
+  .contact
+):not(:has(input, textarea)) {
+  border: 1px solid transparent;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+:is(
+  .page > .panel, .page > .callout, .page > .challenge-card, .page > .stack > .callout,
+  .grid > li > .tile, .grid > li > .card, .grid > li.tile, .grid > li.card,
+  .contact
+):not(:has(input, textarea)):is(:hover, :focus-visible) {
+  transform: translateY(-5px);
+  border-color: rgba(185, 168, 245, 0.55);
+  box-shadow: 0 18px 36px rgba(90, 70, 160, 0.16), 0 4px 10px rgba(90, 70, 160, 0.08);
+}
+a:is(.tile, .card, .panel, .challenge-card):active { transform: translateY(-2px); transition-duration: 0.1s; }
+/* Only clickable boxes turn their title purple, so the hint stays honest. */
+a:is(.tile, .card) :is(strong, .h3) { transition: color 0.3s ease; }
+a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--purple-deep); }
 /* Vertical card used in grids (Challenges, Campus) */
 .card {
   height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 22px;
-  background: var(--card); box-shadow: var(--soft-shadow); transition: box-shadow 0.2s ease, transform 0.15s ease;
+  background: var(--card); box-shadow: var(--soft-shadow);
 }
-a.card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
 .card-soft { background: var(--purple-soft); box-shadow: none; }
 .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 26px; }
 .tag { padding: 3px 12px; border-radius: 99px; background: var(--purple-soft); color: var(--purple-deep); font-size: 0.78rem; font-weight: 700; }
