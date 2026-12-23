@@ -2,46 +2,49 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChatIcon, CompassIcon, HeartIcon, PlusIcon, UserIcon } from "./Icons";
+import {
+  CampusIcon, ChallengeIcon, CirclesIcon, HomeIcon, JourneyIcon,
+  LifebuoyIcon, MatchIcon, PeerIcon, ScoreIcon,
+} from "./Icons";
 
+// `mobile: true` items appear in the bottom bar on phones.
+// Everything appears in the left sidebar on desktop. The rest are reachable from Home on phones.
 const items = [
-  { href: "/reflections", label: "Reflections", icon: <ChatIcon /> },
-  { href: "/saved", label: "Saved", icon: <HeartIcon /> },
-  { href: "/explore", label: "Explore", icon: <CompassIcon /> },
-  { href: "/profile", label: "Profile", icon: <UserIcon /> },
+  { href: "/home", label: "Home", icon: <HomeIcon />, mobile: true },
+  { href: "/score", label: "Connection Score", short: "Score", icon: <ScoreIcon />, mobile: true },
+  { href: "/challenges", label: "Challenges", icon: <ChallengeIcon />, mobile: true },
+  { href: "/circles", label: "Circles", icon: <CirclesIcon />, mobile: true },
+  { href: "/journey", label: "My Journey", short: "Journey", icon: <JourneyIcon />, mobile: true },
+  { href: "/match", label: "TETHER Match", icon: <MatchIcon />, mobile: false },
+  { href: "/campus", label: "TETHER Campus", icon: <CampusIcon />, mobile: false },
+  { href: "/peer-support", label: "Peer Support", icon: <PeerIcon />, mobile: false },
 ];
 
-/** Bottom pill on mobile, left rail on desktop. */
 export default function Nav() {
-  const pathname = usePathname();
+  const path = usePathname();
+  const isActive = (href: string) => path === href || path.startsWith(href + "/");
+
   return (
-    <nav className="nav" aria-label="Primary">
-      <span className="nav-brand">Tether</span>
+    <nav className="nav" aria-label="Main">
+      <Link href="/home" className="nav-brand">TETHER</Link>
       <ul className="nav-list">
-        {items.map((item) => {
-          const active = pathname === item.href;
-          return (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className={`nav-link${active ? " is-active" : ""}`}
-                aria-label={item.label}
-                aria-current={active ? "page" : undefined}
-              >
-                {item.icon}
-                <span className="nav-label">{item.label}</span>
-              </Link>
-            </li>
-          );
-        })}
+        {items.map((it) => (
+          <li key={it.href} className={it.mobile ? "" : "desktop-only"}>
+            <Link
+              href={it.href}
+              className={`nav-link${isActive(it.href) ? " is-active" : ""}`}
+              aria-current={isActive(it.href) ? "page" : undefined}
+            >
+              {it.icon}
+              <span className="nav-label-short">{it.short ?? it.label}</span>
+              <span className="nav-label">{it.label}</span>
+            </Link>
+          </li>
+        ))}
       </ul>
-      <Link
-        href="/check-in"
-        className={`nav-add${pathname === "/check-in" ? " is-active" : ""}`}
-        aria-label="New check-in"
-      >
-        <PlusIcon />
-        <span className="nav-label">Check in</span>
+      <Link href="/support" className="nav-help desktop-only">
+        <LifebuoyIcon />
+        <span>Support contacts</span>
       </Link>
     </nav>
   );

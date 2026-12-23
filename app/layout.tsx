@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
+import { AppStateProvider } from "@/components/AppState";
 import "./globals.css";
 
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif" });
+// Body font (DM Sans) and heading font (Plus Jakarta Sans).
+const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const heading = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-heading" });
 
 export const metadata: Metadata = {
-  title: "Tether",
-  description: "Understand your emotions, track patterns, and feel supported along the way.",
+  title: "TETHER",
+  description: "The Human Reconnection Platform. Life is better, connected.",
 };
 
 export const viewport: Viewport = {
@@ -18,8 +20,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${sans.variable} ${heading.variable}`}>
+      <body>
+        <AppStateProvider>{children}</AppStateProvider>
+      </body>
     </html>
   );
 }
