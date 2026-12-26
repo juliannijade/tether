@@ -5,7 +5,7 @@ import SupportNudge from "@/components/SupportNudge";
 import { useScores } from "@/components/useScores";
 import { SCORE_DISCLAIMER, belongingQuestions } from "@/lib/data";
 
-// How the Connection check score is calculated.
+// How the Human Connection Score is calculated.
 export default function HowItWorks() {
   const { answered, total, average, items } = useScores();
 
@@ -13,7 +13,7 @@ export default function HowItWorks() {
     <div className="page">
       <div className="flow-top"><Link href="/you?tab=score" className="back">← Back</Link></div>
       <h1 className="title">How is this calculated?</h1>
-      <p className="body">The connection check is a simple average of your own answers, turned into a number from 0 to 100.</p>
+      <p className="body">The Human Connection Score is a simple average of your own answers, turned into a number from 0 to 100.</p>
 
       <section className="panel">
         <ol className="steps">

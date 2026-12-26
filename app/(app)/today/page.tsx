@@ -44,7 +44,7 @@ export default function Today() {
       <Link href="/belonging?retake=1" className="panel hcs-mini">
         {answered && total !== null && <ScoreRing value={total} size={104} />}
         <div>
-          <p className="eyebrow">CONNECTION CHECK</p>
+          <p className="eyebrow">HUMAN CONNECTION SCORE</p>
           <p className="body">
             {answered ? "Your latest reflection. Check in again anytime." : "4 short questions about how connected you feel."}
           </p>

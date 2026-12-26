@@ -502,3 +502,17 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--ac
 .event-date strong { font-family: var(--heading); font-size: 1.5rem; }
 .event-text { display: grid; line-height: 1.3; }
 .event-text strong { font-weight: 600; }
+
+/* ---------- Human Connection Score result screen ---------- */
+.result-block { gap: 10px; }
+.result-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.change { font-size: 1.35rem; } /* same ink colour up or down: no red, no green */
+.lang-toggle { display: flex; gap: 6px; flex: none; }
+.lang-toggle .chip { padding: 6px 12px; font-size: 0.82rem; }
+.result-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.result-actions .btn-primary, .result-actions .btn-secondary { width: auto; padding-inline: 24px; }
+.demo-box { display: grid; gap: 8px; padding: 14px 16px; border-radius: 18px; border: 1px dashed #cfd5df; }
+@media (min-width: 1024px) {
+  /* One column, in order, so the screen reads top to bottom. */
+  .page > .result-block { grid-column: 1 / -1; }
+}

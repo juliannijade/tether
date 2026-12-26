@@ -27,7 +27,7 @@ function Belonging() {
         </div>
       )}
 
-      <p className="step">Connection check · Question {i + 1} of {belongingQuestions.length}</p>
+      <p className="step">Human Connection Score · Question {i + 1} of {belongingQuestions.length}</p>
       <div className="progress" aria-hidden>
         {belongingQuestions.map((_, n) => <span key={n} className={n <= i ? "done" : ""} />)}
       </div>

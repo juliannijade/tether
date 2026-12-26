@@ -26,7 +26,7 @@ export default function Profile() {
       </div>
 
       <section className="panel">
-        <p className="eyebrow">CONNECTION CHECK</p>
+        <p className="eyebrow">HUMAN CONNECTION SCORE</p>
         {answered && total !== null ? (
           <div className="hcs-head">
             <ScoreRing value={total} />
@@ -38,7 +38,7 @@ export default function Profile() {
           </div>
         ) : (
           <div className="empty-state">
-            <p className="body">You haven&apos;t done the connection check yet. It takes 4 short questions.</p>
+            <p className="body">You haven&apos;t checked in yet. It takes 4 short questions.</p>
             <Link href="/belonging?retake=1" className="btn-link">Start the check</Link>
           </div>
         )}
