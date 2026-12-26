@@ -1,7 +1,8 @@
 import Link from "next/link";
 import HelpLink from "@/components/HelpLink";
-import Mascot from "@/components/Mascot";
+import TetherlingMascot from "@/components/TetherlingMascot";
 import Marquee from "@/components/Marquee";
+import ReplayOnboardingButton from "@/components/ReplayOnboardingButton";
 
 // Welcome
 export default function Welcome() {
@@ -9,8 +10,8 @@ export default function Welcome() {
     <div className="welcome-page">
       <Marquee />
       <main className="welcome">
-        <div className="welcome-visual" aria-hidden>
-          <Mascot className="tether-art" />
+        <div className="welcome-visual">
+          <TetherlingMascot expression="happy" className="tether-art" />
         </div>
 
         <div className="welcome-copy">
@@ -23,7 +24,10 @@ export default function Welcome() {
         </div>
       </main>
       {/* Floats in the bottom-right corner, always reachable */}
-      <div className="welcome-help"><HelpLink /></div>
+      <div className="welcome-help">
+        <ReplayOnboardingButton />
+        <HelpLink />
+      </div>
     </div>
   );
 }

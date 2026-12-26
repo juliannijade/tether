@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import { AppStateProvider } from "@/components/AppState";
+import OnboardingWalkthrough from "@/components/OnboardingWalkthrough";
 import "./globals.css";
 
 // Body font (DM Sans) and heading font (Plus Jakarta Sans).
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f1f2f5",
+  themeColor: "#F3F1FF",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${heading.variable}`}>
       <body>
         <AppStateProvider>{children}</AppStateProvider>
+        <OnboardingWalkthrough />
       </body>
     </html>
   );

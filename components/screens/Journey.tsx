@@ -20,10 +20,10 @@ function Chart({ values }: { values: number[] }) {
           <text x={left - 8} y={y(v) + 4} textAnchor="end" className="axis">{v}</text>
         </g>
       ))}
-      <polyline points={points} fill="none" stroke="#2f8cf0" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points={points} fill="none" stroke="#5b46f6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       {values.map((v, i) => (
         <g key={i}>
-          <circle cx={x(i)} cy={y(v)} r="4.5" fill="#fff" stroke="#2f8cf0" strokeWidth="2.5" />
+          <circle cx={x(i)} cy={y(v)} r="4.5" fill="#fff" stroke="#5b46f6" strokeWidth="2.5" />
           <text x={x(i)} y={h - 6} textAnchor="middle" className="axis">Week {i + 1}</text>
         </g>
       ))}

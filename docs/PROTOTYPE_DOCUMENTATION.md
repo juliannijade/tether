@@ -273,25 +273,27 @@ The three highest-scoring activities are shown. Ties keep list order. Each card 
 ## 9. Design
 
 ### Theme
-A white, black and light-blue look, following the manager's reference design.
+White surfaces with tether.'s signature indigo-purple as the brand colour.
 
 | Token | Value | Used for |
 |---|---|---|
-| Page background | `#f1f2f5` (light grey) | So white cards stand out |
+| Brand purple (`--brand`) | `#5b46f6` | Primary buttons, active tabs and nav, logo, score ring, chart, focus rings |
+| Soft purple (`--brand-soft`) | `#7c69ff` | Soft highlights, 3D shading, bar gradients |
+| Brand tint (`--brand-tint`) | `#f3f1ff` | Tags, notes, info boxes, tinted surfaces |
+| Page background | `#f4f3fa` | So white cards stand out |
 | Cards | `#ffffff` | Panels, tiles, cards |
-| Ink | `#0a0a0c` | Text, primary buttons, active tabs |
+| Ink | `#0a0a0c` | Text |
 | Muted | `#6c7080` | Secondary text |
-| Light blue | `#7cc4ff` | Accents, illustrations |
-| Blue | `#2f8cf0` | Score ring, bars, chart, link hover |
-| Tint | `#e8f2ff` | Tags, notes, info boxes |
 
 **Fonts:** Plus Jakarta Sans for headings, DM Sans for body text.
 
 ### Look and feel
-- Rounded cards with soft shadows, and black pill buttons
-- Tabs styled like a segmented switch, with the active tab in black
+- Rounded cards with soft shadows, and purple pill buttons
+- Tabs styled like a segmented switch, with the active tab in brand purple
 - A "Need help now?" pill with a small red dot, like a notification bell
-- A friendly sky-blue mascot on the Welcome screen that waves and floats
+- The `tether.` wordmark (bold lowercase) with the two-circle Venn "eye" mark, both in brand purple
+- Tetherling, a cloud-like purple owl mascot (`TetherlingMascot`) whose eyes are the logo's interlocking circles. It has five expressions (`neutral`, `happy`, `wink`, `excited`, `thinking`) and a floating idle animation
+- A first-time walkthrough modal (4 slides, skippable). Completion is stored in `localStorage` under `tether_onboarding_completed`. "Take the tour" buttons on the Welcome screen and in the app header replay it
 - Code-drawn illustrations for each challenge (no photos, faceless people)
 
 ### Motion
