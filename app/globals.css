@@ -265,7 +265,9 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--ac
   padding: 18px; border-radius: 22px; background: var(--card); box-shadow: var(--soft-shadow);
 }
 /* Light-blue feature card, like the "Popular Communities" cards in the reference. */
-.challenge-card { display: grid; gap: 8px; padding: 22px; border-radius: 26px; background: linear-gradient(160deg, #dcecff, #f4f9ff); box-shadow: var(--soft-shadow); }
+/* Flex column: text stays together at the top even when the card is stretched; .challenge-meta / .meta sit at the bottom. */
+.challenge-card { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 26px; background: linear-gradient(160deg, #dcecff, #f4f9ff); box-shadow: var(--soft-shadow); }
+.challenge-card > .challenge-meta, .challenge-card > .meta { margin-top: auto; padding-top: 12px; }
 .badge-planned {
   justify-self: start; align-self: flex-start; padding: 3px 12px; border-radius: 99px;
   background: #eceef3; color: #4a4f5c; font-size: 0.78rem; font-weight: 700;
@@ -532,3 +534,7 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--ac
   background: transparent; color: #fff; box-shadow: none; border: 1px solid rgba(255, 255, 255, 0.35);
 }
 .script-box .btn-secondary:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* Challenge illustrations: full width of the card, gentle rounded corners. */
+.challenge-art { display: block; width: 100%; height: auto; border-radius: 18px; margin-bottom: 6px; }
+.card .challenge-art { margin: -4px 0 4px; }

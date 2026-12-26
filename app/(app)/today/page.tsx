@@ -6,6 +6,7 @@ import { useAppState } from "@/components/AppState";
 import { useScores } from "@/components/useScores";
 import ScoreRing from "@/components/ScoreRing";
 import UpcomingActivities from "@/components/UpcomingActivities";
+import ChallengeArt from "@/components/ChallengeArt";
 import { challenges } from "@/lib/data";
 
 const destinations = [
@@ -58,6 +59,7 @@ export default function Today() {
       </div>
 
       <Link href={`/challenges/${next.id}`} className="challenge-card">
+        <ChallengeArt id={next.id} />
         <p className="eyebrow">SUGGESTED CHALLENGE</p>
         <h2 className="h2">{next.title}</h2>
         <p>{next.text}</p>

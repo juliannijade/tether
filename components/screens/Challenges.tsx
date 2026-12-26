@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useAppState } from "@/components/AppState";
 import { challenges } from "@/lib/data";
+import ChallengeArt from "@/components/ChallengeArt";
 
 // Feature 2: Reconnection Challenges
 const timeFilters = [
@@ -36,6 +37,7 @@ export default function Challenges() {
         {list.map((c) => (
           <li key={c.id}>
             <Link href={`/challenges/${c.id}`} className="card">
+              <ChallengeArt id={c.id} />
               <div className="card-top">
                 <span className="tag">{c.tag}</span>
                 {done[c.id] && <span className="badge-planned on">Done</span>}

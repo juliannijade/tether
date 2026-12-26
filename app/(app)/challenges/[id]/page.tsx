@@ -6,6 +6,7 @@ import { notFound, useParams } from "next/navigation";
 import { useAppState } from "@/components/AppState";
 import SupportNudge from "@/components/SupportNudge";
 import { ChatIcon, ClockIcon, CopyIcon } from "@/components/Icons";
+import ChallengeArt from "@/components/ChallengeArt";
 import { challenges, feelings } from "@/lib/data";
 
 const replies: Record<string, string> = {
@@ -40,6 +41,7 @@ export default function ChallengeDetail() {
       <div className="flow-top"><Link href="/explore?tab=challenges" className="back">← All challenges</Link></div>
 
       <div className="challenge-card">
+        <ChallengeArt id={challenge.id} />
         <p className="eyebrow">RECONNECTION CHALLENGE</p>
         <h1 className="title">{challenge.title}</h1>
         <p className="lead">{challenge.text}</p>
