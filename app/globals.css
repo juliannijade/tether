@@ -516,3 +516,19 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--ac
   /* One column, in order, so the screen reads top to bottom. */
   .page > .result-block { grid-column: 1 / -1; }
 }
+
+/* ---------- Guided challenge page ---------- */
+.challenge-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 0.88rem; font-weight: 500; }
+.challenge-meta li { display: inline-flex; align-items: center; gap: 6px; }
+.guide-panel { gap: 20px; }
+.guide-panel section { display: grid; gap: 8px; }
+/* Dark box like the manager's example: a suggested message to copy. */
+.script-box { padding: 18px; border-radius: 20px; background: #15161a; color: #fff; }
+.script-box .eyebrow { color: rgba(255, 255, 255, 0.7); }
+.script-box .lead { color: #fff; }
+.script-box .small { color: rgba(255, 255, 255, 0.65); }
+.script-box .btn-secondary {
+  display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+  background: transparent; color: #fff; box-shadow: none; border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.script-box .btn-secondary:hover { background: rgba(255, 255, 255, 0.08); }

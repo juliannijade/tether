@@ -53,15 +53,87 @@ export const labelOf = (options: { id: string; label: string }[], id: string) =>
   options.find((o) => o.id === id)?.label ?? id;
 
 /* ---------- Feature 2: Reconnection Challenges ---------- */
-export type Challenge = { id: string; title: string; text: string; minutes: number; tag: string };
+// Each challenge guides the student with: why to try it, 3 little steps, and a suggested message they can copy.
+// The Overdue Hello wording comes from the manager's example. The other five follow the same pattern (drafts to review).
+export type Challenge = {
+  id: string;
+  title: string;
+  text: string;
+  minutes: number;
+  tag: string;
+  mode: string;    // where it happens, e.g. "Online or in person"
+  why: string;
+  steps: string[]; // 3 little steps
+  script: string;  // "Don't know what to say?"
+};
 
 export const challenges: Challenge[] = [
-  { id: "overdue-hello", title: "The Overdue Hello", text: "Message someone you haven't spoken to recently.", minutes: 5, tag: "Low effort" },
-  { id: "coffee-for-two", title: "Coffee for Two", text: "Invite someone for a coffee conversation.", minutes: 30, tag: "In person" },
-  { id: "walk-and-talk", title: "Walk & Talk", text: "Take a short walk with a classmate.", minutes: 15, tag: "In person" },
-  { id: "little-gratitude", title: "A Little Gratitude", text: "Tell someone why you appreciate them.", minutes: 5, tag: "Flexible" },
-  { id: "study-buddy", title: "Study Buddy", text: "Invite someone to a study session.", minutes: 45, tag: "Academic" },
-  { id: "open-seat", title: "The Open Seat", text: "Invite someone to join you for lunch.", minutes: 30, tag: "Campus" },
+  {
+    id: "overdue-hello", title: "The Overdue Hello", text: "Message someone you haven't spoken to recently.",
+    minutes: 5, tag: "Low effort", mode: "Online or in person",
+    why: "Reconnecting with someone familiar can be a manageable way to nurture an existing relationship.",
+    steps: [
+      "Think of someone you haven't talked to recently.",
+      "Send a simple message without expecting an immediate response.",
+      "Reflect on how the experience made you feel.",
+    ],
+    script: "Hey! It's been a while. I randomly thought of you today. How have you been?",
+  },
+  {
+    id: "coffee-for-two", title: "Coffee for Two", text: "Invite someone for a coffee conversation.",
+    minutes: 30, tag: "In person", mode: "In person",
+    why: "A short, relaxed conversation over coffee gives you time to get to know someone without pressure.",
+    steps: [
+      "Pick one person you'd like to know better, like a classmate or orgmate.",
+      "Invite them for a short coffee, and suggest a simple time and place.",
+      "Reflect on how the conversation made you feel.",
+    ],
+    script: "Hey! Want to grab a quick coffee after class this week? My treat if you pick the place.",
+  },
+  {
+    id: "walk-and-talk", title: "Walk & Talk", text: "Take a short walk with a classmate.",
+    minutes: 15, tag: "In person", mode: "In person",
+    why: "Walking side by side can make talking feel easier, and it fits into a short break.",
+    steps: [
+      "Ask a classmate who's heading the same way after class.",
+      "Walk together for a few minutes and chat about anything.",
+      "Reflect on how the walk made you feel.",
+    ],
+    script: "Are you heading out too? Want to walk together for a bit?",
+  },
+  {
+    id: "little-gratitude", title: "A Little Gratitude", text: "Tell someone why you appreciate them.",
+    minutes: 5, tag: "Flexible", mode: "Online or in person",
+    why: "Telling someone you appreciate them can strengthen a connection, and it often brightens both your days.",
+    steps: [
+      "Think of someone who helped you or made your day better.",
+      "Tell them one specific thing you appreciate, by message or face to face.",
+      "Reflect on how sharing it made you feel.",
+    ],
+    script: "Hey, I just wanted to say thank you for helping me out. It really meant a lot to me.",
+  },
+  {
+    id: "study-buddy", title: "Study Buddy", text: "Invite someone to a study session.",
+    minutes: 45, tag: "Academic", mode: "In person or online",
+    why: "Studying together gives you a shared goal, so spending time together feels natural.",
+    steps: [
+      "Think of a classmate taking the same subject.",
+      "Invite them to review together, and suggest a time and place.",
+      "Reflect on how studying together made you feel.",
+    ],
+    script: "Hey! Want to review together for the next quiz? We could meet at the library this week.",
+  },
+  {
+    id: "open-seat", title: "The Open Seat", text: "Invite someone to join you for lunch.",
+    minutes: 30, tag: "Campus", mode: "In person",
+    why: "Sharing a meal is an easy, everyday way to spend time with someone new or someone you'd like to know better.",
+    steps: [
+      "Notice someone eating alone or someone you'd like to know better.",
+      "Invite them to sit with you, with no pressure if they say no.",
+      "Reflect on how the lunch made you feel.",
+    ],
+    script: "Hi! Want to join me for lunch? There's an open seat here.",
+  },
 ];
 
 export const feelings = ["Yes, more connected", "A little", "Not really"];

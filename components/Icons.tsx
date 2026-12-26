@@ -46,3 +46,12 @@ export const UserIcon = () => (
 export const HeartHandIcon = () => (
   <svg {...base}><path d="M12 20s-7.500-4.600-7.500-10A4.500 4.500 0 0 1 12 7.200 4.500 4.500 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z" /><path d="M9 11.500h6M12 8.500v6" /></svg>
 );
+export const ClockIcon = () => (
+  <svg {...base} width={16} height={16}><circle cx="12" cy="12" r="8.500" /><path d="M12 7.500V12l3 2" /></svg>
+);
+export const ChatIcon = () => (
+  <svg {...base} width={16} height={16}><path d="M20 12a8 8 0 0 1-11.800 7L4 20l1.200-4.500A8 8 0 1 1 20 12Z" /></svg>
+);
+export const CopyIcon = () => (
+  <svg {...base} width={18} height={18}><rect x="8.500" y="8.500" width="11" height="11" rx="2.500" /><path d="M15.500 8.500V6.500a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" /></svg>
+);

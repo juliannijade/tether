@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound, useParams } from "next/navigation";
 import { useAppState } from "@/components/AppState";
 import SupportNudge from "@/components/SupportNudge";
+import { ChatIcon, ClockIcon, CopyIcon } from "@/components/Icons";
 import { challenges, feelings } from "@/lib/data";
 
 const replies: Record<string, string> = {
@@ -19,8 +20,20 @@ export default function ChallengeDetail() {
   const { done, markDone } = useAppState();
   const [stage, setStage] = useState<"intro" | "reflect" | "thanks">(done[id] ? "thanks" : "intro");
   const [feeling, setFeeling] = useState<string | null>(done[id] ?? null);
+  const [copied, setCopied] = useState(false);
 
   if (!challenge) notFound();
+
+  // Copies the suggested message. Falls back quietly if the browser blocks clipboard access.
+  const copyScript = async () => {
+    try {
+      await navigator.clipboard.writeText(challenge.script);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
     <div className="page">
@@ -30,14 +43,38 @@ export default function ChallengeDetail() {
         <p className="eyebrow">RECONNECTION CHALLENGE</p>
         <h1 className="title">{challenge.title}</h1>
         <p className="lead">{challenge.text}</p>
-        <p className="meta">{challenge.minutes} minutes · {challenge.tag}</p>
+        <ul className="challenge-meta" aria-label="Challenge details">
+          <li><ClockIcon /> {challenge.minutes} minutes</li>
+          <li><ChatIcon /> {challenge.mode}</li>
+          <li>{challenge.tag}</li>
+        </ul>
       </div>
 
       {stage === "intro" && (
-        <div className="panel">
-          <p className="body">Go at your own pace. When you have done it, come back and reflect for a moment.</p>
-          <p className="small">No photos, proof or public posting needed.</p>
-          <button className="btn-primary" onClick={() => setStage("reflect")}>I did it</button>
+        <div className="panel guide-panel">
+          <section>
+            <h2 className="h3">Why try this?</h2>
+            <p className="body">{challenge.why}</p>
+          </section>
+
+          <section>
+            <h2 className="h3">Your little steps</h2>
+            <ol className="steps">
+              {challenge.steps.map((s) => <li key={s}>{s}</li>)}
+            </ol>
+          </section>
+
+          <section className="script-box" aria-labelledby="script-label">
+            <p id="script-label" className="eyebrow">DON&apos;T KNOW WHAT TO SAY?</p>
+            <p className="lead">{challenge.script}</p>
+            <button className="btn-secondary" onClick={copyScript} aria-live="polite">
+              <CopyIcon /> {copied ? "Copied" : "Copy message"}
+            </button>
+            <p className="small">Change the words so they sound like you.</p>
+          </section>
+
+          <p className="small">Go at your own pace. No photos, proof or public posting needed.</p>
+          <button className="btn-primary" onClick={() => setStage("reflect")}>I&apos;ve done it</button>
         </div>
       )}
 
