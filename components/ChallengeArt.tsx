@@ -1,10 +1,10 @@
 // A small friendly illustration for each reconnection challenge. Drawn in code (no photos, no real people),
-// using the app's white, black and brand-purple colours with one warm yellow accent.
+// using the app's white, black and light-blue colours with one warm yellow accent.
 
 const C = {
-  sky: "#f3f1ff",
-  blue: "#7c69ff",
-  deep: "#5b46f6",
+  sky: "#e8f2ff",
+  blue: "#7cc4ff",
+  deep: "#2f8cf0",
   ink: "#0a0a0c",
   white: "#ffffff",
   sun: "#ffd166",

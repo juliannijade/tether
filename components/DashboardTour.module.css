@@ -1,0 +1,50 @@
+/* Styles for the dashboard tour only. Nothing here touches the rest of the app. */
+.overlay {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px;
+  background: rgba(28, 18, 84, 0.55); backdrop-filter: blur(6px);
+  animation: fade 0.25s ease backwards;
+}
+.card {
+  position: relative; width: min(100%, 440px); max-height: calc(100dvh - 32px); overflow-y: auto;
+  display: grid; gap: 14px; padding: 18px 22px 22px; border-radius: 32px; background: #fff;
+  box-shadow: 0 30px 80px rgba(40, 24, 140, 0.35), 0 4px 12px rgba(40, 24, 140, 0.15);
+  animation: pop 0.4s cubic-bezier(0.2, 0.8, 0.25, 1.1) backwards;
+}
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; color: #5b46f6; font-family: var(--heading); font-weight: 800; font-size: 1.1rem; letter-spacing: -0.03em; }
+.skip {
+  padding: 9px 18px; border-radius: 999px; background: #f3f1ff; color: #3f2dc4;
+  font-weight: 700; font-size: 0.9rem; transition: background-color 0.2s ease;
+}
+.skip:hover { background: #e7e3ff; }
+.card button:focus-visible { outline: 3px solid #5b46f6; outline-offset: 3px; }
+.stage {
+  display: grid; place-items: center; padding: 18px 12px 8px; border-radius: 24px;
+  background: radial-gradient(circle at 50% 35%, #fff 0%, #f3f1ff 70%);
+}
+.mascot { width: min(100%, 250px); height: auto; }
+.copy { display: grid; gap: 8px; text-align: center; min-height: 168px; align-content: start; animation: slide 0.35s ease backwards; }
+.eyebrow { font-family: var(--heading); font-weight: 700; letter-spacing: 0.12em; font-size: 0.75rem; color: #5b46f6; }
+.title { font-family: var(--heading); font-weight: 800; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; }
+.body { color: #6c7080; font-size: 1rem; }
+.dots { display: flex; justify-content: center; gap: 8px; list-style: none; }
+.dots li { width: 8px; height: 8px; border-radius: 99px; background: #d9d4fb; transition: width 0.3s ease, background-color 0.3s ease; }
+.dots li.done { background: #7c69ff; }
+.dots li.current { width: 26px; background: #5b46f6; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; }
+.actions > :last-child { grid-column: 2; }
+.back, .next { padding: 15px 20px; border-radius: 999px; font-weight: 700; font-size: 1rem; text-align: center; transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease; }
+.back { background: #fff; color: #3f2dc4; border: 2px solid #e1dcff; }
+.back:hover { background: #f3f1ff; }
+.next { background: linear-gradient(#7c69ff, #5b46f6); color: #fff; box-shadow: 0 10px 20px rgba(91, 70, 246, 0.3); }
+.next:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(91, 70, 246, 0.38); }
+.next:active { transform: translateY(0); }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes slide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 420px) {
+  .card { padding: 14px 16px 18px; border-radius: 26px; }
+  .title { font-size: 1.3rem; }
+}
