@@ -312,8 +312,9 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--pu
 .draft-tag { align-self: flex-start; font-size: 0.78rem; padding: 4px 12px; border-radius: 99px; background: var(--warm); color: #6b4d05; font-weight: 600; }
 
 /* HCS */
-.hcs-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.hcs-mini { display: flex; align-items: center; gap: 16px; }
+/* flex-start: text starts at the top of the box, even when the box is stretched to match its neighbour. */
+.hcs-head { display: flex; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
+.hcs-mini { display: flex; align-items: flex-start; gap: 16px; }
 .hcs-mini > div { display: grid; gap: 4px; }
 .ring-value { font-family: var(--heading); font-weight: 800; font-size: 24px; fill: var(--ink); }
 .ring-label { font-size: 7.5px; letter-spacing: 0.04em; fill: var(--muted); opacity: 0.85; }
@@ -488,7 +489,7 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--pu
 /* ---------- Onboarding flow additions (neutral: uses only existing colour variables) ---------- */
 .label { font-weight: 600; }
 .guide-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.guide-card { min-height: 220px; align-content: center; }
+.guide-card { min-height: 220px; align-content: start; }
 .option.is-locked { opacity: 0.45; cursor: not-allowed; }
 .profile-group { display: grid; gap: 8px; }
 .steps { display: grid; gap: 12px; counter-reset: s; }
