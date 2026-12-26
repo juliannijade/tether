@@ -119,6 +119,13 @@ export const monthlyReport = {
   weeks: [58, 64, 69, 72],
 };
 
+/* ---------- Upcoming activities on the homepage (all SAMPLE events, not real listings) ---------- */
+export const upcomingActivities = [
+  { id: "coffee-conversations", month: "JAN", day: "20", title: "Coffee & Conversations", place: "UP Cebu" },
+  { id: "open-conversations-session", month: "JAN", day: "23", title: "Open Conversations circle session", place: "UP Cebu" },
+  { id: "study-buddy-session", month: "JAN", day: "27", title: "Study Buddy session", place: "UP Cebu" },
+];
+
 /* ---------- Support contacts (none verified yet) ---------- */
 export const urgentContacts = [
   "Emergency services",

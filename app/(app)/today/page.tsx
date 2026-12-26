@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useAppState } from "@/components/AppState";
 import { useScores } from "@/components/useScores";
 import ScoreRing from "@/components/ScoreRing";
+import UpcomingActivities from "@/components/UpcomingActivities";
 import { challenges } from "@/lib/data";
 
 const destinations = [
@@ -22,6 +23,8 @@ export default function Today() {
     <div className="page">
       <h1 className="title">Hi, {nickname.trim() || "there"}</h1>
       <p className="body">One small step toward someone today is enough.</p>
+
+      <UpcomingActivities />
 
       <Link href="/belonging?retake=1" className="panel hcs-mini">
         {answered && total !== null && <ScoreRing value={total} size={104} />}

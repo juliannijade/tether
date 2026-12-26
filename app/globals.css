@@ -505,3 +505,14 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--pu
 @media (min-width: 1024px) {
   .page > .greeting { grid-column: 1 / -1; }
 }
+
+/* ---------- Upcoming activities (homepage) ---------- */
+.upcoming-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.upcoming-head .btn-link { font-size: 0.9rem; }
+.event-row { display: flex; align-items: center; gap: 16px; padding: 8px 4px; border-radius: 14px; transition: background-color 0.2s ease; }
+.event-row:hover { background: rgba(0, 0, 0, 0.04); }
+.event-date { display: grid; justify-items: center; width: 44px; flex: none; line-height: 1.1; }
+.event-date small { color: var(--muted); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; }
+.event-date strong { font-family: var(--heading); font-size: 1.5rem; }
+.event-text { display: grid; line-height: 1.3; }
+.event-text strong { font-weight: 600; }
