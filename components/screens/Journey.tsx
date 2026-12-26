@@ -62,7 +62,7 @@ export default function Journey() {
           <div className="empty-state">
             <span className="icon" aria-hidden>✦</span>
             <p className="body">Nothing yet. Try a challenge, then come back here to see your reflection.</p>
-            <Link href="/challenges" className="btn-link">Browse challenges</Link>
+            <Link href="/explore?tab=challenges" className="btn-link">Browse challenges</Link>
           </div>
         ) : (
           <ul className="stack">

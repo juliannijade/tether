@@ -30,7 +30,7 @@ export default function Nickname() {
         </div>
       </div>
       <div className="actions">
-        <Link href="/home" className="btn-primary" aria-disabled={!ready} tabIndex={ready ? 0 : -1}>
+        <Link href="/today" className="btn-primary" aria-disabled={!ready} tabIndex={ready ? 0 : -1}>
           Continue
         </Link>
       </div>

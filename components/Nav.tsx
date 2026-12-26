@@ -2,54 +2,51 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  CampusIcon, ChallengeIcon, CirclesIcon, HomeIcon, JourneyIcon,
-  LifebuoyIcon, MatchIcon, PeerIcon, ScoreIcon,
-} from "./Icons";
+import { CirclesIcon, CompassIcon, HeartHandIcon, HomeIcon, UserIcon } from "./Icons";
 import { TetherMark } from "./TetherLogo";
 
-// `mobile: true` items appear in the bottom bar on phones.
-// Everything appears in the left sidebar on desktop. The rest are reachable from Home on phones.
+// Five primary destinations. Each one groups related features as tabs on its own page.
+// `also` lists other routes that belong to the destination, so it stays highlighted there.
 const items = [
-  { href: "/home", label: "Home", icon: <HomeIcon />, mobile: true },
-  { href: "/score", label: "Connection Score", short: "Score", icon: <ScoreIcon />, mobile: true },
-  { href: "/challenges", label: "Challenges", icon: <ChallengeIcon />, mobile: true },
-  { href: "/circles", label: "Circles", icon: <CirclesIcon />, mobile: true },
-  { href: "/journey", label: "My Journey", short: "Journey", icon: <JourneyIcon />, mobile: true },
-  { href: "/match", label: "TETHER Match", icon: <MatchIcon />, mobile: false },
-  { href: "/campus", label: "TETHER Campus", icon: <CampusIcon />, mobile: false },
-  { href: "/peer-support", label: "Peer Support", icon: <PeerIcon />, mobile: false },
+  { href: "/today", label: "Today", desc: "Check-in and recommendations", icon: <HomeIcon />, also: [] as string[] },
+  { href: "/explore", label: "Explore", desc: "Challenges and campus events", icon: <CompassIcon />, also: ["/challenges"] },
+  { href: "/connect", label: "Connect", desc: "Circles and Match", icon: <CirclesIcon />, also: [] },
+  { href: "/support", label: "Support", desc: "Peer and professional support", icon: <HeartHandIcon />, also: [] },
+  { href: "/you", label: "You", desc: "Score, journey and settings", icon: <UserIcon />, also: ["/score"] },
 ];
 
 export default function Nav() {
   const path = usePathname();
-  const isActive = (href: string) => path === href || path.startsWith(href + "/");
+  const isActive = (it: (typeof items)[number]) =>
+    [it.href, ...it.also].some((h) => path === h || path.startsWith(h + "/"));
 
   return (
     <nav className="nav" aria-label="Main">
-      <Link href="/home" className="nav-brand" aria-label="TETHER home">
+      <Link href="/today" className="nav-brand" aria-label="TETHER home">
         <TetherMark size={26} />
         <span>TETHER</span>
       </Link>
       <ul className="nav-list">
-        {items.map((it) => (
-          <li key={it.href} className={it.mobile ? "" : "desktop-only"}>
-            <Link
-              href={it.href}
-              className={`nav-link${isActive(it.href) ? " is-active" : ""}`}
-              aria-current={isActive(it.href) ? "page" : undefined}
-            >
-              {it.icon}
-              <span className="nav-label-short">{it.short ?? it.label}</span>
-              <span className="nav-label">{it.label}</span>
-            </Link>
-          </li>
-        ))}
+        {items.map((it) => {
+          const active = isActive(it);
+          return (
+            <li key={it.href}>
+              <Link
+                href={it.href}
+                className={`nav-link${active ? " is-active" : ""}`}
+                aria-current={active ? "page" : undefined}
+              >
+                {it.icon}
+                <span className="nav-label-short">{it.label}</span>
+                <span className="nav-text">
+                  <span className="nav-label">{it.label}</span>
+                  <span className="nav-desc">{it.desc}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
-      <Link href="/support" className="nav-help desktop-only">
-        <LifebuoyIcon />
-        <span>Support contacts</span>
-      </Link>
     </nav>
   );
 }

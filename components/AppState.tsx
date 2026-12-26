@@ -18,6 +18,8 @@ type State = {
   toggleCircle: (id: string) => void;
   match: MatchStatus;
   setMatch: (v: MatchStatus) => void;
+  /** Clears everything entered this visit (answers, reflections, circles, Match). Keeps the 18+ consent and nickname. */
+  clearVisit: () => void;
 };
 
 const Ctx = createContext<State | null>(null);
@@ -44,6 +46,12 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       setCircles((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id])),
     match,
     setMatch,
+    clearVisit: () => {
+      setAnswers([null, null, null, null]);
+      setDone({});
+      setCircles([]);
+      setMatch("off");
+    },
   };
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

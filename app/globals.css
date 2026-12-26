@@ -189,7 +189,7 @@ ul, ol { list-style: none; }
   width: min(calc(100% - 24px), 480px); padding: 6px; border-radius: 28px;
   background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(14px); box-shadow: var(--shadow);
 }
-.nav-brand, .nav-label { display: none; }
+.nav-brand, .nav-text { display: none; }
 .nav-list { display: flex; justify-content: space-between; }
 .nav-list li { flex: 1; }
 .nav-link {
@@ -267,6 +267,28 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--pu
 .contact { display: grid; gap: 4px; padding: 16px; border-radius: 18px; background: #fff; box-shadow: var(--soft-shadow); }
 .row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eeeaf8; }
 
+/* Tabs (hub pages) */
+.tabs {
+  display: flex; gap: 4px; padding: 5px; width: fit-content; max-width: 100%; overflow-x: auto; margin-bottom: 18px;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.8); box-shadow: var(--soft-shadow); scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; padding: 10px 22px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; color: var(--muted);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.tab:hover:not(.is-on) { background: rgba(111, 91, 208, 0.08); color: var(--ink); }
+.tab.is-on { background: var(--purple-deep); color: #fff; }
+
+/* Settings */
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.switch { flex: none; width: 52px; height: 30px; padding: 3px; border-radius: 999px; background: #d9d4e8; transition: background-color 0.25s ease; }
+.switch span { display: block; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); transition: transform 0.25s ease; }
+.switch.is-on { background: var(--purple-deep); }
+.switch.is-on span { transform: translateX(22px); }
+.section-gap { margin-top: 40px; }
+.grid.two { grid-template-columns: 1fr 1fr; }
+
 /* Chips */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 8px 16px; border-radius: 999px; background: #fff; box-shadow: var(--soft-shadow); font-size: 0.9rem; font-weight: 500; }
@@ -342,7 +364,7 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--pu
   .app-shell { display: block; }
   .app-main { padding-left: 76px; transition: padding-left 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
   /* When the sidebar opens, the content moves over with it and re-centres in the space that's left. */
-  .nav:hover + .app-main, .nav:has(:focus-visible) + .app-main { padding-left: 260px; }
+  .nav:hover + .app-main, .nav:has(:focus-visible) + .app-main { padding-left: 300px; }
   .app-header { padding: 16px 48px; }
   /* Same width as the content below, so the help button lines up with the content's right edge. */
   .app-header-inner { max-width: 1104px; justify-content: flex-end; }
@@ -378,7 +400,7 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--pu
   }
   /* :has(:focus-visible) = keyboard focus only, so a mouse click doesn't keep it stuck open. */
   .nav:hover, .nav:has(:focus-visible) {
-    width: 260px; background: rgba(255, 255, 255, 0.9);
+    width: 300px; background: rgba(255, 255, 255, 0.9);
     box-shadow: 1px 0 0 rgba(90, 70, 160, 0.1), 8px 0 24px rgba(90, 70, 160, 0.08);
   }
   /* Padding keeps each icon centred in the 44px rail, so icons don't move when it opens. */
@@ -386,16 +408,21 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--pu
   .nav-list { flex-direction: column; gap: 4px; }
   .nav-link { flex-direction: row; gap: 14px; padding: 12px 11px; border-radius: 16px; font-size: 0.95rem; white-space: nowrap; }
   .nav-link:hover:not(.is-active) { background: rgba(111, 91, 208, 0.08); }
-  .nav-link svg, .nav-help svg, .nav-brand svg { flex: none; }
+  .nav-link svg, .nav-brand svg { flex: none; }
   /* The logo mark is wider than tall; make it exactly the rail's inner width (44px) so it sits centred. */
   .nav-brand svg { width: 44px; height: auto; }
   .nav-label-short { display: none; }
-  .nav-label { display: inline; }
-  .nav-help { margin-top: auto; display: flex; align-items: center; gap: 14px; padding: 12px 11px; border-radius: 16px; background: var(--warm); color: #6b4d05; font-weight: 600; white-space: nowrap; }
+  /* Two lines per item, like the manager's proposal: name, then what it contains. */
+  .nav-text { display: grid; gap: 1px; line-height: 1.25; min-width: 0; }
+  /* Safety net: if a subtitle is ever longer than the space, it wraps inside the rounded box instead of spilling out. */
+  .nav-desc, .nav-label { white-space: normal; }
+  .nav-label { font-weight: 700; color: var(--ink); }
+  .nav-desc { font-size: 0.78rem; font-weight: 500; color: var(--muted); }
+  .nav-link.is-active .nav-label { color: var(--purple-deep); }
   /* Labels fade in once the rail has started opening. */
-  .nav-brand > span, .nav-label, .nav-help > span { opacity: 0; transition: opacity 0.15s ease; }
-  .nav:hover .nav-brand > span, .nav:hover .nav-label, .nav:hover .nav-help > span,
-  .nav:has(:focus-visible) .nav-brand > span, .nav:has(:focus-visible) .nav-label, .nav:has(:focus-visible) .nav-help > span {
+  .nav-brand > span, .nav-text { opacity: 0; transition: opacity 0.15s ease; }
+  .nav:hover .nav-brand > span, .nav:hover .nav-text,
+  .nav:has(:focus-visible) .nav-brand > span, .nav:has(:focus-visible) .nav-text {
     opacity: 1; transition-delay: 0.08s;
   }
 

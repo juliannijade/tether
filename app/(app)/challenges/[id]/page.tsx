@@ -24,7 +24,7 @@ export default function ChallengeDetail() {
 
   return (
     <div className="page">
-      <div className="flow-top"><Link href="/challenges" className="back">← All challenges</Link></div>
+      <div className="flow-top"><Link href="/explore?tab=challenges" className="back">← All challenges</Link></div>
 
       <div className="challenge-card">
         <p className="eyebrow">RECONNECTION CHALLENGE</p>
@@ -73,8 +73,8 @@ export default function ChallengeDetail() {
             <p>{replies[feeling]}</p>
           </div>
           <SupportNudge />
-          <Link href="/journey" className="btn-primary">See my journey</Link>
-          <Link href="/challenges" className="btn-secondary">Try another challenge</Link>
+          <Link href="/you?tab=journey" className="btn-primary">See my journey</Link>
+          <Link href="/explore?tab=challenges" className="btn-secondary">Try another challenge</Link>
         </div>
       )}
     </div>

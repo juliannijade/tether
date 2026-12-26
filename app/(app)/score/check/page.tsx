@@ -18,7 +18,7 @@ export default function Check() {
     <div className="page single">
       <div className="flow-top">
         {i === 0 ? (
-          <Link href="/score" className="back">← Back</Link>
+          <Link href="/you?tab=score" className="back">← Back</Link>
         ) : (
           <button className="back" onClick={() => setI(i - 1)}>← Back</button>
         )}
@@ -51,7 +51,7 @@ export default function Check() {
       <button
         className="btn-primary"
         disabled={chosen == null}
-        onClick={() => (last ? router.push("/score") : setI(i + 1))}
+        onClick={() => (last ? router.push("/you?tab=score") : setI(i + 1))}
       >
         {last ? "See my reflection" : "Next"}
       </button>

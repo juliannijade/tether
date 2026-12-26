@@ -37,3 +37,12 @@ export const JourneyIcon = () => (
 export const LifebuoyIcon = () => (
   <svg {...base}><circle cx="12" cy="12" r="8.500" /><circle cx="12" cy="12" r="3.500" /><path d="m6 6 3.500 3.500M18 6l-3.500 3.500M6 18l3.500-3.500M18 18l-3.500-3.500" /></svg>
 );
+export const CompassIcon = () => (
+  <svg {...base}><circle cx="12" cy="12" r="8.500" /><path d="m15.500 8.500-2 5-5 2 2-5 5-2Z" /></svg>
+);
+export const UserIcon = () => (
+  <svg {...base}><circle cx="12" cy="8" r="3.800" /><path d="M4.500 20c.9-3.600 3.600-5.500 7.500-5.500s6.600 1.900 7.500 5.500" /></svg>
+);
+export const HeartHandIcon = () => (
+  <svg {...base}><path d="M12 20s-7.500-4.600-7.500-10A4.500 4.500 0 0 1 12 7.200 4.500 4.500 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z" /><path d="M9 11.500h6M12 8.500v6" /></svg>
+);
