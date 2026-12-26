@@ -15,7 +15,7 @@ export default function Consent() {
           <li>tether. helps you reflect on your social wellness. It is not therapy, medical advice or a diagnosis.</li>
           <li>Your Connection Score and Journey are private to you. They are never shared or ranked.</li>
           <li>Joining Circles, Match or any activity is always your choice.</li>
-          <li>This is a prototype. Nothing you enter is saved.</li>
+          <li>This is a prototype. Nothing is sent anywhere. Your answers stay in this browser tab and clear when you close it.</li>
         </ul>
         <label className="checkbox">
           <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} />

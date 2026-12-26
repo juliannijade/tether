@@ -61,7 +61,7 @@ These rules came from the project brief and guided every decision.
 
 | Rule | How the prototype follows it |
 |---|---|
-| Frontend only, nothing saved | All answers are held in memory. A page refresh clears everything. Screens say "Nothing you enter is saved." |
+| Frontend only, nothing sent or stored online | Answers are kept only in the browser tab's session storage, so they survive a page reload. Nothing is sent to a server, and the browser clears it when the tab is closed. Screens say so. |
 | Don't invent contacts, users, partners or results | Support contacts show **[to be confirmed]**. Events, profiles, activities and the previous score are labelled **Sample**. |
 | Nickname only | The About me screen asks for a nickname and says "Please don't use your real name." |
 | 18 or older | Consent cannot be completed without ticking "I am 18 or older". |
@@ -319,7 +319,7 @@ A white, black and light-blue look, following the manager's reference design.
 - **Not clinical.** The score is labelled an untested self-reflection, not a diagnosis. Draft questions are marked as needing validation with established measures, permissions and psychometric testing.
 - **No pressure.** No streaks, leaderboards, red warnings or good/bad labels. The suggested action never claims it will raise the score.
 - **Consent.** Users must confirm they are 18 or older. Match is opt-in and needs both students to accept.
-- **Minimal data.** Nickname only, with no real names, and nothing is saved.
+- **Minimal data.** Nickname only, with no real names. Answers stay in the browser tab and are never sent anywhere.
 - **Help is always one tap away.** Support contacts are reachable from every screen without onboarding.
 - **Peer support boundaries.** Listeners must be selected, trained and supervised, and must not diagnose, provide therapy or promise absolute confidentiality.
 
@@ -348,7 +348,7 @@ These need real information before the prototype is shown as final.
 
 ## 12. Limitations
 
-- **Nothing is saved.** A refresh clears everything, including the score and choices.
+- **Tab-only memory.** Answers survive a reload but are cleared when the browser tab closes. Nothing carries over to another tab or device.
 - **No real comparison over time.** "Last week" is always sample data.
 - **Not built:** messaging, live peer support, real events, accounts, notifications and the full challenge recommendation system. The Challenges tab filters only by time. Comfort level, goals, history and feedback are noted as future inputs.
 - **Bisaya** covers only the score result message.

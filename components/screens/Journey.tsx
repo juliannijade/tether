@@ -74,7 +74,7 @@ export default function Journey() {
             ))}
           </ul>
         )}
-        <p className="small">Cleared when you refresh. Nothing is saved.</p>
+        <p className="small">Kept in this browser tab only. Cleared when you close the tab.</p>
       </section>
 
       <SupportNudge />

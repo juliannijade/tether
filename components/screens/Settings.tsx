@@ -13,7 +13,7 @@ export default function Settings() {
   return (
     <div className="page">
       <h1 className="title">Settings</h1>
-      <p className="body">Your choices. Nothing here is saved after you refresh the page.</p>
+      <p className="body">Your choices stay in this browser tab only and clear when you close it.</p>
 
       <section className="panel">
         <div className="field">

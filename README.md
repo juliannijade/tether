@@ -1,7 +1,7 @@
 # tether.
 The Human Reconnection Platform Prototype. *Life is better, connected.*
 
-A clickable, frontend-only prototype for university students in Cebu. Nothing is saved.
+A clickable, frontend-only prototype for university students in Cebu. Nothing is sent to a server: answers stay in the browser tab and clear when it closes.
 
 ## Run it
 

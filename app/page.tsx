@@ -19,7 +19,7 @@ export default function Welcome() {
             Reflect on your social wellness and find small, real-world ways to reconnect with people around you.
           </p>
           <Link href="/consent" className="btn-primary">Get started</Link>
-          <p className="welcome-note">This is a prototype. Nothing you enter is saved.</p>
+          <p className="welcome-note">This is a prototype. Nothing is sent anywhere, and your answers clear when you close this tab.</p>
         </div>
       </main>
       {/* Floats in the bottom-right corner, always reachable */}

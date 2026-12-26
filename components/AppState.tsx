@@ -1,9 +1,25 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
-// Held in memory only. Nothing is saved, and refreshing the page clears it.
+// Answers are kept in this browser tab's sessionStorage, so they survive a page reload.
+// Nothing is sent to a server. The browser clears it automatically when the tab is closed.
 export type MatchStatus = "off" | "on" | "requested" | "mutual" | "passed";
+
+const STORAGE_KEY = "tether-session";
+
+type Saved = {
+  adult: boolean;
+  nickname: string;
+  yearLevel: string;
+  interests: string[];
+  answers: (number | null)[];
+  struggles: string[];
+  goals: string[];
+  done: Record<string, string>;
+  circles: string[];
+  match: MatchStatus;
+};
 
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
@@ -53,6 +69,42 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [done, setDone] = useState<Record<string, string>>({});
   const [circles, setCircles] = useState<string[]>([]);
   const [match, setMatch] = useState<MatchStatus>("off");
+
+  // Restore this tab's answers after a reload. Runs once, after the first render,
+  // so the server and the browser start with the same empty values.
+  const [restored, setRestored] = useState(false);
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const s = JSON.parse(raw) as Partial<Saved>;
+        if (typeof s.adult === "boolean") setAdult(s.adult);
+        if (typeof s.nickname === "string") setNickname(s.nickname);
+        if (typeof s.yearLevel === "string") setYearLevel(s.yearLevel);
+        if (Array.isArray(s.interests)) setInterests(s.interests);
+        if (Array.isArray(s.answers) && s.answers.length === 4) setAnswers(s.answers);
+        if (Array.isArray(s.struggles)) setStruggles(s.struggles);
+        if (Array.isArray(s.goals)) setGoals(s.goals.slice(0, 2));
+        if (s.done && typeof s.done === "object") setDone(s.done);
+        if (Array.isArray(s.circles)) setCircles(s.circles);
+        if (typeof s.match === "string") setMatch(s.match);
+      }
+    } catch {
+      // Storage blocked or unreadable: carry on with an empty session.
+    }
+    setRestored(true);
+  }, []);
+
+  // Keep this tab's copy up to date. Waits until restore has run, so it never overwrites saved answers with blanks.
+  useEffect(() => {
+    if (!restored) return;
+    const saved: Saved = { adult, nickname, yearLevel, interests, answers, struggles, goals, done, circles, match };
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    } catch {
+      // Storage full or blocked: the app still works for this page view.
+    }
+  }, [restored, adult, nickname, yearLevel, interests, answers, struggles, goals, done, circles, match]);
 
   const value: State = {
     adult,
