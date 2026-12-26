@@ -6,3 +6,8 @@
   transition: background-color 0.2s ease;
 }
 .button:hover { background: #e7e3ff; }
+.short { display: none; }
+@media (max-width: 480px) {
+  .long { display: none; }
+  .short { display: inline; }
+}

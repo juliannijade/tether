@@ -1,6 +1,6 @@
 import Link from "next/link";
 import HelpLink from "@/components/HelpLink";
-import Mascot from "@/components/Mascot";
+import InteractiveTetherling from "@/components/InteractiveTetherling";
 import Marquee from "@/components/Marquee";
 
 // Welcome
@@ -9,8 +9,8 @@ export default function Welcome() {
     <div className="welcome-page">
       <Marquee />
       <main className="welcome">
-        <div className="welcome-visual" aria-hidden>
-          <Mascot className="tether-art" />
+        <div className="welcome-visual">
+          <InteractiveTetherling className="tether-art" />
         </div>
 
         <div className="welcome-copy">
