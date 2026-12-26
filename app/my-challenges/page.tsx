@@ -8,6 +8,7 @@ import { struggleOptions } from "@/lib/data";
 // Step 6: My challenges. Choose any, or skip.
 export default function MyChallenges() {
   const { struggles, toggleStruggle, clearStruggles } = useAppState();
+  const chosen = struggles.length > 0; // Continue needs at least one choice; otherwise Skip is the way forward
 
   return (
     <main className="flow">
@@ -29,8 +30,9 @@ export default function MyChallenges() {
       </div>
 
       <div className="actions">
-        <Link href="/goals" className="btn-primary">Continue</Link>
+        <Link href="/goals" className="btn-primary" aria-disabled={!chosen} tabIndex={chosen ? 0 : -1}>Continue</Link>
         <Link href="/goals" className="btn-secondary" onClick={clearStruggles}>Skip</Link>
+        {!chosen && <p className="small center">Choose at least one to continue, or skip if none fit.</p>}
       </div>
     </main>
   );
