@@ -1,0 +1,17 @@
+/* The box keeps the artwork's shape (808x566) at any width. */
+.root { display: block; position: relative; aspect-ratio: 808 / 566; height: auto; }
+.float { position: absolute; inset: 0; }
+
+/* All expressions are stacked; only the current one shows. */
+.img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  opacity: 0; transition: opacity 0.15s ease; user-select: none; -webkit-user-drag: none; pointer-events: none;
+}
+/* The face pops in softly each time the expression changes. */
+.img[data-on="true"] { opacity: 1; animation: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+
+/* Gentle floating. Turned off for reduced motion by the global rule in globals.css. */
+.animated .float { animation: float 4s ease-in-out infinite; }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes pop { from { transform: scale(0.97); } to { transform: none; } }

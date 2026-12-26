@@ -1,0 +1,23 @@
+/* A plain wrapper: no visual change from the static mascot, apart from the pointer cursor. */
+.button {
+  display: block; width: 100%; max-width: 420px; margin: 0 auto; padding: 0;
+  background: none; border: 0; cursor: pointer; border-radius: 32px;
+  -webkit-tap-highlight-color: transparent;
+}
+.button:focus-visible { outline: 3px solid #5b46f6; outline-offset: 6px; }
+
+/* A quick squash-and-stretch on each tap. */
+.bounceA { transform-origin: 50% 100%; animation: bounceA 0.45s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.bounceB { transform-origin: 50% 100%; animation: bounceB 0.45s cubic-bezier(0.3, 1.4, 0.5, 1); }
+@keyframes bounceB {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.06, 0.92); }
+  60% { transform: scale(0.97, 1.05); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes bounceA {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.06, 0.92); }
+  60% { transform: scale(0.97, 1.05); }
+  100% { transform: scale(1, 1); }
+}

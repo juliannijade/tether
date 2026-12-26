@@ -1,0 +1,13 @@
+/* Same pill shape and size as the "Need help now?" button beside it. */
+.button {
+  display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 999px;
+  background: #f3f1ff; color: #3f2dc4; font-weight: 600; font-size: 0.85rem; white-space: nowrap;
+  border: 1px solid rgba(91, 70, 246, 0.25); box-shadow: var(--soft-shadow);
+  transition: background-color 0.2s ease;
+}
+.button:hover { background: #e7e3ff; }
+.short { display: none; }
+@media (max-width: 480px) {
+  .long { display: none; }
+  .short { display: inline; }
+}

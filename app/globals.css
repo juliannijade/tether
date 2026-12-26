@@ -3,6 +3,7 @@
   --bg: #f1f2f5;             /* light grey page, so white cards stand out */
   --ink: #0a0a0c;
   --muted: #6c7080;
+  --logo-purple: #5b46f6;    /* tether. logo colour */
   --brand: #0a0a0c;          /* primary actions, active states */
   --accent: #7cc4ff;         /* light blue */
   --accent-deep: #2f8cf0;    /* blue for data, focus rings and links on hover */
@@ -157,7 +158,7 @@ ul, ol { list-style: none; }
   50% { transform: scaleX(0.88); opacity: 0.45; }
 }
 .welcome-copy { display: grid; gap: 14px; }
-.tether-logo { display: grid; justify-items: start; gap: 6px; color: var(--ink); }
+.tether-logo { display: grid; justify-items: start; gap: 6px; color: var(--logo-purple); }
 .tether-logo-word { font-family: var(--heading); font-weight: 800; font-size: 2.4rem; line-height: 1; letter-spacing: -0.02em; }
 .tether-logo-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; color: var(--muted); }
 .welcome-copy .title { font-size: clamp(2rem, 8vw, 2.7rem); }
@@ -183,7 +184,7 @@ ul, ol { list-style: none; }
   /* Solid colour instead of a blur: blur behind a sticky bar is redrawn on every scroll frame and causes stutter. */
   padding: 12px 20px; background: var(--bg);
 }
-.app-header-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--heading); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--ink); }
+.app-header-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--heading); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--logo-purple); }
 /* The brand name inside an all-caps label keeps its lowercase "tether." spelling. */
 .brandword { text-transform: none; letter-spacing: -0.01em; font-size: 1.1em; }
 .app-header-inner { width: 100%; max-width: 600px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
@@ -426,7 +427,7 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--ac
     box-shadow: 1px 0 0 var(--line), 8px 0 24px rgba(20, 30, 60, 0.07);
   }
   /* Padding keeps each icon centred in the 44px rail, so icons don't move when it opens. */
-  .nav-brand { display: flex; align-items: center; gap: 12px; padding: 0; font-family: var(--heading); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+  .nav-brand { display: flex; align-items: center; gap: 12px; padding: 0; font-family: var(--heading); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.02em; color: var(--logo-purple); white-space: nowrap; }
   .nav-list { flex-direction: column; gap: 4px; }
   .nav-link { flex-direction: row; gap: 14px; padding: 12px 11px; border-radius: 16px; font-size: 0.95rem; white-space: nowrap; }
   .nav-link:hover:not(.is-active) { background: rgba(10, 10, 12, 0.05); }
