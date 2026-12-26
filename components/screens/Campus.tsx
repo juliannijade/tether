@@ -12,7 +12,10 @@ export default function Campus() {
     <div className="page">
       <p className="eyebrow">FEATURE 6</p>
       <h1 className="title">TETHER Campus</h1>
-      <p className="body">Discover things to do on your campus and meet people along the way.</p>
+      <p className="body">
+        A campus-specific activity discovery platform. Find organization events, wellness activities, study
+        sessions, volunteer opportunities and TETHER-hosted experiences.
+      </p>
 
       <div className="chips" role="group" aria-label="Activity type">
         {["All", ...campusTypes].map((t) => (

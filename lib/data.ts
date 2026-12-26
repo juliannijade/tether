@@ -70,7 +70,7 @@ export const campusTypes = [
   "Wellness activities",
   "Study sessions",
   "Volunteer opportunities",
-  "TETHER-hosted",
+  "TETHER-hosted experiences",
 ];
 
 /* ---------- Feature 7: Journey (illustrative numbers from the brief) ---------- */

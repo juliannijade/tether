@@ -12,8 +12,8 @@ export default function Match() {
       <p className="eyebrow">FEATURE 5</p>
       <h1 className="title">TETHER Match</h1>
       <p className="body">
-        No swiping through faces. Match suggests people based on shared goals, interests, schedules and comfort
-        levels, not looks or popularity.
+        An opt-in friendship and activity matching system. Instead of swiping through people&apos;s faces, you
+        discover potential connections through shared intentions.
       </p>
 
       {match === "off" ? (
@@ -27,7 +27,8 @@ export default function Match() {
             <strong>How Match works</strong>
             <ul className="bullets">
               <li>It is opt-in. You can turn it off anytime.</li>
-              <li>Messaging opens only when both of you accept.</li>
+              <li>Matching prioritizes shared goals, interests, schedules, comfort levels and consent, rather than physical appearance or perceived popularity.</li>
+              <li>Both students must accept before private messaging becomes available.</li>
             </ul>
           </section>
         </>
@@ -82,6 +83,10 @@ export default function Match() {
               </div>
             )}
           </section>
+          <p className="small full">
+            Matching prioritizes shared goals, interests, schedules, comfort levels and consent, rather than physical
+            appearance or perceived popularity. Both students must accept before private messaging becomes available.
+          </p>
           <button className="btn-link" onClick={() => setMatch("off")}>Turn off TETHER Match</button>
         </>
       )}

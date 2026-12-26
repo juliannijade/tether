@@ -9,7 +9,7 @@ export default function ScoreRing({ value, size = 160 }: { value: number; size?:
         strokeDasharray={`${(value / 100) * c} ${c}`} transform="rotate(-90 50 50)"
       />
       <text x="50" y="52" textAnchor="middle" className="ring-value">{value}</text>
-      <text x="50" y="66" textAnchor="middle" className="ring-label">of 100</text>
+      <text x="50" y="65" textAnchor="middle" className="ring-label">OUT OF 100</text>
     </svg>
   );
 }

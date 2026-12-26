@@ -53,7 +53,7 @@ export default function Score() {
       </Link>
 
       <p className="small">
-        The final HCS should be developed using established social connection, loneliness and social support
+        The HCS should be developed using established social connection, loneliness and social support
         measures, subject to appropriate permissions and psychometric validation. The questions in this prototype are drafts.
       </p>
 

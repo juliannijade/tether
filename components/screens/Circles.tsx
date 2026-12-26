@@ -12,8 +12,8 @@ export default function Circles() {
       <p className="eyebrow">FEATURE 3</p>
       <h1 className="title">TETHER Circles</h1>
       <p className="body">
-        Small, purpose-driven groups, not big social media groups. Each facilitated session has about
-        4–8 people, so everyone gets a chance to take part.
+        Small, purpose-driven communities instead of traditional social media groups. Facilitated circles start
+        with about 4–8 participants per session, so everyone has more chances to take part.
       </p>
 
       <ul className="grid four full">
