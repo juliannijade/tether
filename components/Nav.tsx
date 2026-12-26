@@ -22,9 +22,9 @@ export default function Nav() {
 
   return (
     <nav className="nav" aria-label="Main">
-      <Link href="/today" className="nav-brand" aria-label="TETHER home">
+      <Link href="/today" className="nav-brand" aria-label="tether. home">
         <TetherMark size={26} />
-        <span>TETHER</span>
+        <span>tether.</span>
       </Link>
       <ul className="nav-list">
         {items.map((it) => {

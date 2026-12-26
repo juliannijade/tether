@@ -43,7 +43,7 @@ export default function Journey() {
       <p className="body">Private to you. It celebrates meaningful moments, not how many people you meet.</p>
 
       <section className="panel report">
-        <p className="eyebrow">YOUR MONTH WITH TETHER</p>
+        <p className="eyebrow">YOUR MONTH WITH <span className="brandword">tether.</span></p>
         <h2 className="h2">{r.headline}</h2>
         <ul className="stats">
           {r.stats.map((s) => (

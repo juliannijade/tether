@@ -9,7 +9,7 @@ const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
 const heading = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-heading" });
 
 export const metadata: Metadata = {
-  title: "tether",
+  title: "tether.",
   description: "The Human Reconnection Platform. Life is better, connected.",
 };
 

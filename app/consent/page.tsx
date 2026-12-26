@@ -16,7 +16,7 @@ export default function Consent() {
       <h1 className="title">Before we begin</h1>
       <div className="panel">
         <ul className="bullets">
-          <li>TETHER helps you reflect on your social wellness. It is not therapy, medical advice or a diagnosis.</li>
+          <li>tether. helps you reflect on your social wellness. It is not therapy, medical advice or a diagnosis.</li>
           <li>Your Connection Score and Journey are private to you. They are never shared or ranked.</li>
           <li>Joining Circles, Match or any activity is always your choice.</li>
           <li>This is a prototype. Nothing you enter is saved.</li>

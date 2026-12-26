@@ -110,7 +110,7 @@ ul, ol { list-style: none; }
   font-family: var(--heading); font-weight: 800; font-size: clamp(1.9rem, 6vw, 4.6rem);
   line-height: 1; letter-spacing: -0.01em;
 }
-.marquee-solid { color: var(--purple-deep); }
+.marquee-solid { color: var(--purple-deep); letter-spacing: -0.03em; }
 .marquee-outline { color: transparent; -webkit-text-stroke: 1.5px rgba(111, 91, 208, 0.55); }
 .marquee-star { color: var(--purple); font-size: 0.55em; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -154,7 +154,7 @@ ul, ol { list-style: none; }
 }
 .welcome-copy { display: grid; gap: 14px; }
 .tether-logo { display: grid; justify-items: start; gap: 6px; color: var(--purple-deep); }
-.tether-logo-word { font-family: Georgia, "Times New Roman", serif; font-weight: 900; font-size: 2.2rem; line-height: 1; letter-spacing: 0.04em; }
+.tether-logo-word { font-family: var(--heading); font-weight: 800; font-size: 2.4rem; line-height: 1; letter-spacing: -0.02em; }
 .tether-logo-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; color: var(--muted); }
 .welcome-copy .title { font-size: clamp(2rem, 8vw, 2.7rem); }
 .welcome-note { color: var(--muted); font-size: 0.85rem; text-align: center; }
@@ -178,7 +178,9 @@ ul, ol { list-style: none; }
   position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
   padding: 12px 20px; background: rgba(244, 241, 251, 0.85); backdrop-filter: blur(12px);
 }
-.app-header-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--heading); font-weight: 800; letter-spacing: 0.08em; color: var(--purple-deep); }
+.app-header-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--heading); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--purple-deep); }
+/* The brand name inside an all-caps label keeps its lowercase "tether." spelling. */
+.brandword { text-transform: none; letter-spacing: -0.01em; font-size: 1.1em; }
 .app-header-inner { width: 100%; max-width: 600px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
 .app-content { max-width: 640px; margin: 0 auto; padding: 8px 20px 120px; }
 .page { display: flex; flex-direction: column; gap: 18px; }
@@ -314,7 +316,7 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--pu
 .hcs-mini { display: flex; align-items: center; gap: 16px; }
 .hcs-mini > div { display: grid; gap: 4px; }
 .ring-value { font-family: var(--heading); font-weight: 800; font-size: 24px; fill: var(--ink); }
-.ring-label { font-size: 9px; fill: var(--muted); }
+.ring-label { font-size: 7.5px; letter-spacing: 0.04em; fill: var(--muted); opacity: 0.85; }
 .bars { display: grid; gap: 14px; }
 .bar-row { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 6px; }
 .bar { height: 10px; border-radius: 99px; background: var(--purple-soft); overflow: hidden; }
@@ -404,7 +406,7 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--pu
     box-shadow: 1px 0 0 rgba(90, 70, 160, 0.1), 8px 0 24px rgba(90, 70, 160, 0.08);
   }
   /* Padding keeps each icon centred in the 44px rail, so icons don't move when it opens. */
-  .nav-brand { display: flex; align-items: center; gap: 12px; padding: 0; font-family: var(--heading); font-weight: 800; font-size: 1.5rem; letter-spacing: 0.08em; color: var(--purple-deep); white-space: nowrap; }
+  .nav-brand { display: flex; align-items: center; gap: 12px; padding: 0; font-family: var(--heading); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.02em; color: var(--purple-deep); white-space: nowrap; }
   .nav-list { flex-direction: column; gap: 4px; }
   .nav-link { flex-direction: row; gap: 14px; padding: 12px 11px; border-radius: 16px; font-size: 0.95rem; white-space: nowrap; }
   .nav-link:hover:not(.is-active) { background: rgba(111, 91, 208, 0.08); }

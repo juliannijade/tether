@@ -23,9 +23,9 @@ export function TetherMark({ size = 40 }: { size?: number }) {
 // Full lockup: mark, TETHER wordmark, and tagline.
 export function TetherLogo({ size = 56, tagline = true }: { size?: number; tagline?: boolean }) {
   return (
-    <div className="tether-logo" role="img" aria-label="TETHER, Human Reconnection Platform">
+    <div className="tether-logo" role="img" aria-label="tether., Human Reconnection Platform">
       <TetherMark size={size} />
-      <span className="tether-logo-word" aria-hidden>TETHER</span>
+      <span className="tether-logo-word" aria-hidden>tether.</span>
       {tagline && <span className="tether-logo-tag" aria-hidden>HUMAN RECONNECTION PLATFORM</span>}
     </div>
   );

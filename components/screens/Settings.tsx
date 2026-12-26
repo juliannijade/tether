@@ -61,7 +61,7 @@ export default function Settings() {
       </section>
 
       <p className="small full">
-        TETHER is a self-reflection tool. It is not a diagnosis or a substitute for professional care.
+        tether. is a self-reflection tool. It is not a diagnosis or a substitute for professional care.
       </p>
     </div>
   );

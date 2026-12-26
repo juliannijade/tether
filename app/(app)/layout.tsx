@@ -10,7 +10,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="app-main">
         <header className="app-header">
           <div className="app-header-inner">
-            <span className="app-header-brand"><TetherMark size={22} /><span>TETHER</span></span>
+            <span className="app-header-brand"><TetherMark size={22} /><span>tether.</span></span>
             <HelpLink />
           </div>
         </header>

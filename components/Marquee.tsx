@@ -1,11 +1,11 @@
-// Edge-to-edge scrolling brand band: "TETHER ✦ THE HUMAN RECONNECTION PLATFORM ✦" on repeat.
+// Edge-to-edge scrolling brand band: "tether. ✦ THE HUMAN RECONNECTION PLATFORM ✦" on repeat.
 // The track holds two identical halves and slides left by exactly one half, so the loop is seamless.
 const REPEATS = 3; // per half; enough to cover very wide screens
 
 function Phrase() {
   return (
     <span className="marquee-phrase">
-      <span className="marquee-solid">TETHER</span>
+      <span className="marquee-solid">tether.</span>
       <span className="marquee-star">✦</span>
       <span className="marquee-outline">THE HUMAN RECONNECTION PLATFORM</span>
       <span className="marquee-star">✦</span>
@@ -24,7 +24,7 @@ function Half() {
 export default function Marquee() {
   return (
     <div className="marquee">
-      <p className="sr-only">TETHER, the Human Reconnection Platform</p>
+      <p className="sr-only">tether., the Human Reconnection Platform</p>
       <div className="marquee-track" aria-hidden>
         <Half />
         <Half />
