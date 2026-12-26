@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useAppState } from "@/components/AppState";
 
 // Settings: only things this prototype can actually do.
@@ -45,6 +46,12 @@ export default function Settings() {
             <span />
           </button>
         </div>
+      </section>
+
+      <section className="panel">
+        <strong className="h3">Feature guide</strong>
+        <p className="small">The three-card introduction to what tether. does.</p>
+        <Link href="/guide?reopen=1" className="btn-secondary">View the feature guide</Link>
       </section>
 
       <section className="panel">

@@ -1,24 +1,56 @@
 // All content for the prototype. Nothing here is real user data.
 
 /* ---------- Feature 1: Human Connection Score ---------- */
-export type Dimension = { id: string; label: string; sample: number; question: string };
-
-// Sample values come from the project brief. Questions are DRAFTS, not validated measures.
-export const dimensions: Dimension[] = [
-  { id: "belonging", label: "Belonging", sample: 75, question: "I feel I belong in at least one group or place on campus." },
-  { id: "relationship", label: "Relationship quality", sample: 80, question: "The relationships I have feel warm and meaningful." },
-  { id: "support", label: "Social support", sample: 65, question: "I have someone I could turn to if I needed help." },
-  { id: "satisfaction", label: "Satisfaction", sample: 68, question: "I am happy with my social life right now." },
+// The "Connection check": 4 belonging statements, each rated 1 (strongly disagree) to 5 (strongly agree).
+// These are untested draft questions, not a validated measure.
+export const belongingQuestions = [
+  "I feel I belong at my university.",
+  "I have someone I can talk to openly.",
+  "I feel included in a group or community.",
+  "I feel comfortable reaching out to others.",
 ];
 
-export const scale = ["Strongly disagree", "Disagree", "Not sure", "Agree", "Strongly agree"];
+export const scale = ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"];
 
-/** Illustrative only: maps a 1–5 answer to 0–100. */
-export const toPoints = (answer: number) => (answer - 1) * 25;
+export const SCORE_DISCLAIMER = "An untested self-reflection, not a diagnosis.";
 
-/** Equal weighting, for demonstration only. */
-export const overall = (values: number[]) =>
-  Math.round(values.reduce((s, n) => s + n, 0) / values.length);
+/** Average of the answers, 1 to 5. */
+export const average = (answers: number[]) => answers.reduce((s, n) => s + n, 0) / answers.length;
+
+/** Connection check score: ((average - 1) / 4) x 100, rounded. Challenges and goals never change it. */
+export const connectionScore = (answers: number[]) => Math.round(((average(answers) - 1) / 4) * 100);
+
+/* ---------- Onboarding choices ---------- */
+export const yearLevels = ["1st year", "2nd year", "3rd year", "4th year", "5th year or higher", "Graduate student"];
+
+export const interestOptions = [
+  { id: "coffee-food", label: "Coffee & food" },
+  { id: "study", label: "Study groups" },
+  { id: "fitness-sports", label: "Fitness & sports" },
+  { id: "music", label: "Music" },
+  { id: "art", label: "Art & creativity" },
+  { id: "outdoors", label: "Outdoors" },
+  { id: "volunteering", label: "Volunteering" },
+  { id: "gaming", label: "Gaming" },
+  { id: "reading", label: "Reading" },
+];
+
+export const struggleOptions = [
+  { id: "start-conversations", label: "Hard to start conversations" },
+  { id: "little-time", label: "Little free time" },
+  { id: "new-to-campus", label: "New to campus" },
+  { id: "losing-touch", label: "Losing touch with friends" },
+];
+
+export const goalOptions = [
+  { id: "make-friend", label: "Make a friend" },
+  { id: "reconnect", label: "Reconnect" },
+  { id: "join-group", label: "Join a group" },
+  { id: "in-person", label: "Spend more time with people in person" },
+];
+
+export const labelOf = (options: { id: string; label: string }[], id: string) =>
+  options.find((o) => o.id === id)?.label ?? id;
 
 /* ---------- Feature 2: Reconnection Challenges ---------- */
 export type Challenge = { id: string; title: string; text: string; minutes: number; tag: string };

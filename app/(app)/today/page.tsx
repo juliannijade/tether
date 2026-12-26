@@ -15,7 +15,7 @@ const destinations = [
 
 export default function Today() {
   const { nickname, done } = useAppState();
-  const { total, isSample } = useScores();
+  const { answered, total } = useScores();
   const next = challenges.find((c) => !done[c.id]) ?? challenges[0];
 
   return (
@@ -23,12 +23,14 @@ export default function Today() {
       <h1 className="title">Hi, {nickname.trim() || "there"}</h1>
       <p className="body">One small step toward someone today is enough.</p>
 
-      <Link href="/score/check" className="panel hcs-mini">
-        <ScoreRing value={total} size={104} />
+      <Link href="/belonging?retake=1" className="panel hcs-mini">
+        {answered && total !== null && <ScoreRing value={total} size={104} />}
         <div>
-          <p className="eyebrow">TODAY&apos;S CHECK-IN</p>
-          <p className="body">{isSample ? "Sample score. Take the 4-question check-in to see yours." : "Your latest reflection. Check in again anytime."}</p>
-          <span className="btn-link">{isSample ? "Start check-in" : "Check in again"}</span>
+          <p className="eyebrow">CONNECTION CHECK</p>
+          <p className="body">
+            {answered ? "Your latest reflection. Check in again anytime." : "4 short questions about how connected you feel."}
+          </p>
+          <span className="btn-link">{answered ? "Check in again" : "Start the check"}</span>
         </div>
       </Link>
 

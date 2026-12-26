@@ -2,17 +2,13 @@
 
 import Link from "next/link";
 import { useAppState } from "@/components/AppState";
-import HelpLink from "@/components/HelpLink";
+import FlowTop from "@/components/FlowTop";
 
 export default function Consent() {
   const { adult, setAdult } = useAppState();
   return (
     <main className="flow">
-      <div className="flow-top">
-        <Link href="/" className="back">← Back</Link>
-        <HelpLink />
-      </div>
-      <p className="step">Step 1 of 2</p>
+      <FlowTop back="/" step="Step 2 of 8" />
       <h1 className="title">Before we begin</h1>
       <div className="panel">
         <ul className="bullets">
@@ -27,7 +23,7 @@ export default function Consent() {
         </label>
       </div>
       <div className="actions">
-        <Link href="/nickname" className="btn-primary" aria-disabled={!adult} tabIndex={adult ? 0 : -1}>
+        <Link href="/guide" className="btn-primary" aria-disabled={!adult} tabIndex={adult ? 0 : -1}>
           Continue
         </Link>
         {!adult && <p className="small center">Tick the box to continue.</p>}

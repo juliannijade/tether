@@ -484,3 +484,24 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--pu
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Onboarding flow additions (neutral: uses only existing colour variables) ---------- */
+.label { font-weight: 600; }
+.guide-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.guide-card { min-height: 220px; align-content: center; }
+.option.is-locked { opacity: 0.45; cursor: not-allowed; }
+.profile-group { display: grid; gap: 8px; }
+.steps { display: grid; gap: 12px; counter-reset: s; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; }
+.steps li::before {
+  counter-increment: s; content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem;
+}
+.greeting { display: flex; align-items: center; gap: 14px; }
+.greeting .avatar { width: 52px; height: 52px; font-size: 1.2rem; }
+.greeting-text { display: grid; line-height: 1.25; }
+.greeting-text small { color: var(--muted); font-size: 0.9rem; }
+.greeting-text .title { font-size: 1.5rem; }
+@media (min-width: 1024px) {
+  .page > .greeting { grid-column: 1 / -1; }
+}

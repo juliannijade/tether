@@ -12,7 +12,7 @@ const items = [
   { href: "/explore", label: "Explore", desc: "Challenges and campus events", icon: <CompassIcon />, also: ["/challenges"] },
   { href: "/connect", label: "Connect", desc: "Circles and Match", icon: <CirclesIcon />, also: [] },
   { href: "/support", label: "Support", desc: "Peer and professional support", icon: <HeartHandIcon />, also: [] },
-  { href: "/you", label: "You", desc: "Score, journey and settings", icon: <UserIcon />, also: ["/score"] },
+  { href: "/you", label: "You", desc: "Score, journey and settings", icon: <UserIcon />, also: ["/score", "/how-it-works"] },
 ];
 
 export default function Nav() {
