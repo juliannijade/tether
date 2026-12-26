@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import { AppStateProvider } from "@/components/AppState";
-import StarField from "@/components/StarField";
 import "./globals.css";
 
 // Body font (DM Sans) and heading font (Plus Jakarta Sans).
@@ -16,14 +15,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f4f1fb",
+  themeColor: "#f1f2f5",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${heading.variable}`}>
       <body>
-        <StarField />
         <AppStateProvider>{children}</AppStateProvider>
       </body>
     </html>

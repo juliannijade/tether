@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAppState } from "@/components/AppState";
 import { useScores } from "@/components/useScores";
@@ -17,10 +18,24 @@ export default function Today() {
   const { nickname, done } = useAppState();
   const { total, isSample } = useScores();
   const next = challenges.find((c) => !done[c.id]) ?? challenges[0];
+  const name = nickname.trim() || "there";
+
+  // Set after the page loads, so the server and browser render the same HTML.
+  const [greeting, setGreeting] = useState("Hello!");
+  useEffect(() => {
+    const h = new Date().getHours();
+    setGreeting(h < 12 ? "Good morning!" : h < 18 ? "Good afternoon!" : "Good evening!");
+  }, []);
 
   return (
     <div className="page">
-      <h1 className="title">Hi, {nickname.trim() || "there"}</h1>
+      <div className="greeting">
+        <span className="avatar" aria-hidden>{name[0].toUpperCase()}</span>
+        <div className="greeting-text">
+          <small>Hello, {name}</small>
+          <strong>{greeting}</strong>
+        </div>
+      </div>
       <p className="body">One small step toward someone today is enough.</p>
 
       <Link href="/score/check" className="panel hcs-mini">
@@ -31,6 +46,11 @@ export default function Today() {
           <span className="btn-link">{isSample ? "Start check-in" : "Check in again"}</span>
         </div>
       </Link>
+
+      <div className="section-head">
+        <h2 className="h2">Suggested for you</h2>
+        <Link href="/explore?tab=challenges">See more</Link>
+      </div>
 
       <Link href={`/challenges/${next.id}`} className="challenge-card">
         <p className="eyebrow">SUGGESTED CHALLENGE</p>

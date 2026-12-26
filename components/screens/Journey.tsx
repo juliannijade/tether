@@ -16,14 +16,14 @@ function Chart({ values }: { values: number[] }) {
     <svg viewBox={`0 0 ${w} ${h}`} className="chart" role="img" aria-label="Illustrative chart rising across four weeks">
       {[0, 25, 50, 75, 100].map((v) => (
         <g key={v}>
-          <line x1={left} x2={w - 8} y1={y(v)} y2={y(v)} stroke="#e6e0fb" />
+          <line x1={left} x2={w - 8} y1={y(v)} y2={y(v)} stroke="#e4edf8" />
           <text x={left - 8} y={y(v) + 4} textAnchor="end" className="axis">{v}</text>
         </g>
       ))}
-      <polyline points={points} fill="none" stroke="#6f5bd0" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points={points} fill="none" stroke="#2f8cf0" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       {values.map((v, i) => (
         <g key={i}>
-          <circle cx={x(i)} cy={y(v)} r="4.5" fill="#fff" stroke="#6f5bd0" strokeWidth="2.5" />
+          <circle cx={x(i)} cy={y(v)} r="4.5" fill="#fff" stroke="#2f8cf0" strokeWidth="2.5" />
           <text x={x(i)} y={h - 6} textAnchor="middle" className="axis">Week {i + 1}</text>
         </g>
       ))}
