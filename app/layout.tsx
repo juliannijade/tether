@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import { AppStateProvider } from "@/components/AppState";
+import SmoothScroll from "@/components/SmoothScroll";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 // Body font (DM Sans) and heading font (Plus Jakarta Sans).
@@ -22,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${heading.variable}`}>
       <body>
+        <SmoothScroll />
         <AppStateProvider>{children}</AppStateProvider>
       </body>
     </html>
