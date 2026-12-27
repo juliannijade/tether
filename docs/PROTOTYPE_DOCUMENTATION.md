@@ -10,6 +10,7 @@ A clickable, frontend-only prototype that helps university students in Cebu refl
 | Type | Clickable prototype (mockup). Not a working product. |
 | Audience | University students in Cebu, 18 or older |
 | Languages | English, with a Bisaya option for the score result message |
+| Contributors (commit authors) | Metach1 (features, flow, theme, documentation) and Juliah (logo and mascot, Tetherling mascot, dashboard tour) |
 | Last updated | December 26, 2026 |
 
 ---
@@ -44,6 +45,7 @@ tether. helps students notice how connected and included they feel, then guides 
 - A 4-question self-reflection, the Human Connection Score
 - Guided reconnection challenges with steps and suggested messages
 - Circles, Match, Campus, Peer Support and Journey shown as clickable mockups
+- Tetherling, the friendly mascot, and a first-time guided tour of the dashboard
 - Support contacts reachable from every screen
 - Phone and desktop layouts
 
@@ -61,7 +63,7 @@ These rules came from the project brief and guided every decision.
 
 | Rule | How the prototype follows it |
 |---|---|
-| Frontend only, nothing sent or stored online | Answers are kept only in the browser tab's session storage, so they survive a page reload. Nothing is sent to a server, and the browser clears it when the tab is closed. Screens say so. |
+| Frontend only, nothing sent or stored online | Answers are kept only in the browser tab's session storage, so they survive a page reload. Nothing is sent to a server, and the browser clears it when the tab is closed. Screens say so. The one exception is a small "tour finished" marker kept in the browser's local storage so the dashboard tour doesn't repeat. It holds no personal information (see [section 12](#12-limitations)). |
 | Don't invent contacts, users, partners or results | Support contacts show **[to be confirmed]**. Events, profiles, activities and the previous score are labelled **Sample**. |
 | Nickname only | The About me screen asks for a nickname and says "Please don't use your real name." |
 | 18 or older | Consent cannot be completed without ticking "I am 18 or older". |
@@ -105,16 +107,16 @@ Open the address shown in the terminal (usually http://localhost:3000).
 
 | Step | Screen | Route | What the student does |
 |---|---|---|---|
-| 1 | Welcome | `/` | Sees the waving mascot, the "tether. ✦ THE HUMAN RECONNECTION PLATFORM" band and "Life is better, connected." Taps **Get started**. |
+| 1 | Welcome | `/` | Sees Tetherling the mascot (floats gently, and changes expression each time it's tapped), the "tether. ✦ THE HUMAN RECONNECTION PLATFORM" band and "Life is better, connected." Taps **Get started**. |
 | 2 | Consent | `/consent` | Reads 4 short points and ticks **I am 18 or older** to continue. |
 | 3 | Feature guide | `/guide` | Three cards: *What we measure*, *Challenges* and *Support* (peer support marked Planned). Can be skipped, and reopened from Settings. |
 | 4 | About me | `/about` | Enters a nickname, picks a year level and taps any interests. Nickname and year level are required. |
 | 5 | Belonging | `/belonging` | Rates 4 statements from 1 (strongly disagree) to 5 (strongly agree), one per screen. |
-| 6 | My challenges | `/my-challenges` | Chooses any of: hard to start conversations, little free time, new to campus, losing touch with friends. Can skip. |
+| 6 | What makes connecting hard? | `/my-challenges` | Chooses at least one of: hard to start conversations, little free time, new to campus, losing touch with friends. **Continue** stays disabled until something is chosen. If none fit, **Skip** moves on. |
 | 7 | My goals | `/goals` | Chooses 1 or 2: make a friend, reconnect, join a group, spend more time with people in person. |
-| 8 | My profile | `/you?tab=profile` | Sees nickname, score, goals and 3 suggested activities, plus the support line. |
+| 8 | My profile | `/you?tab=profile` | Sees nickname, score, goals and 3 suggested activities, plus the support line. Tetherling's **dashboard tour** starts as soon as the profile opens. |
 
-The Belonging questions are also used to retake the check from the Score tab (`/belonging?retake=1`).
+The Belonging questions are also used to retake the check from the Score tab (`/belonging?retake=1`). The dashboard tour is described in [section 6](#tetherling-and-the-dashboard-tour).
 
 ---
 
@@ -133,6 +135,7 @@ The sidebar was reduced from 8 items to **5 destinations**, following the manage
 - **Phone:** a rounded bottom bar with the 5 destinations.
 - **Desktop:** a slim icon rail on the left. On hover or keyboard focus it opens to show each name and subtitle, and the content slides over and re-centres.
 - **Tabs** keep the active tab in the web address (`?tab=...`), so links can open a specific tab.
+- **Header (every app screen):** a **Take the tour** button (shortened to **Tour** on narrow phones) replays the dashboard tour, next to **Need help now?**.
 
 ---
 
@@ -185,6 +188,45 @@ A calendar-style card on Today, requested by the manager. Each row shows a date 
 
 ### Support
 Four urgent and professional contacts (emergency services, crisis hotline, university guidance and counselling office, university health service), each marked **[to be confirmed]**, then Peer Support (Planned). Reachable without onboarding.
+
+### Tetherling and the dashboard tour
+*Added by Juliah (branch `feat/tether-branding-onboarding`, merged in `b040f8e`).*
+
+**Tetherling, the mascot**
+- A friendly cloud-shaped companion drawn from the supplied artwork in `public/mascot/`: one transparent WebP image per expression, with the original SVG exports kept alongside.
+- Five expressions: **neutral, happy, wink, curious, excited**. All five are loaded up front and stacked on the same 808 × 566 canvas, so the body never moves and switching expressions is instant.
+- It floats gently (the movement is switched off for people who use "reduce motion").
+- **On the Welcome screen** each tap, or Enter or Space, shows the next expression (calm → happy → excited → winking → curious) with a small bounce. Screen readers are told how Tetherling looks ("Tetherling looks happy.").
+- It also appears on every step of the tour.
+
+**The dashboard tour**
+A five-step spotlight tour led by Tetherling. The screen is dimmed except for the element being explained, which gets a soft glowing ring. A speech popover with an arrow sits beside it, with Tetherling perched on top. Each step has a "Step 1 of 5" counter, an **End tour** button and a **×** button.
+
+| Step | Title | What is highlighted | Tetherling |
+|---|---|---|---|
+| 1 | Hi, I'm Tetherling! | The greeting row | happy |
+| 2 | Your Human Connection Score | The score card (Today) or the score panel (Profile) | curious |
+| 3 | Reconnection Challenges | The suggested challenge (Today) or the first suggested activity (Profile) | excited |
+| 4 | Connect and Tether Circles | **Connect** in the navigation | wink |
+| 5 | Explore, Support and You | **Explore** and **Support** in the navigation | happy |
+
+**When it runs**
+- **Right after the profile is created:** pressing **See my profile** on the goals screen queues the tour, so it starts the moment the profile opens (even if this browser finished the tour for an earlier profile).
+- **First visit to the dashboard (`/today`)** if the tour hasn't been finished or closed before.
+- **Never on the public Welcome page.**
+- **Replay anytime** with **Take the tour** in the app header. If the current screen doesn't contain every highlighted element, the tour moves to Today first.
+- If the student leaves the tour's screen halfway (for example with the browser's back button), the tour stops.
+
+**How it ends:** **Done**, **End tour**, **×** and the **Esc** key all count as finished, so the tour does not start again by itself.
+
+**How it behaves**
+- The popover picks the side with room (below, above, right or left of the element), and rests at the bottom of the screen if nothing fits, such as a very tall card on a small phone.
+- The element is scrolled into view when needed. Sidebar items are fixed in place, so they are never scrolled.
+- In the collapsed desktop sidebar and the phone bar, only the visible icon and label are highlighted, not the hidden text.
+
+**Accessibility:** the popover is a labelled dialog. Focus moves to its main button on each step, Tab stays inside it, Esc closes it, focus returns to where it was, and each step's text is announced by screen readers.
+
+**What it stores:** two small markers in the browser's local storage, `tether_dashboard_tour_completed` (the tour was finished or closed) and `tether_dashboard_tour_pending` (a new profile was just created). Neither contains personal information.
 
 ---
 
@@ -284,6 +326,7 @@ A white, black and light-blue look, following the manager's reference design.
 | Light blue | `#7cc4ff` | Accents, illustrations |
 | Blue | `#2f8cf0` | Score ring, bars, chart, link hover |
 | Tint | `#e8f2ff` | Tags, notes, info boxes |
+| Logo purple | `#5b46f6` | The "tether." wordmark in the sidebar, the app header and the logo lockup, and the "Take the tour" button |
 
 **Fonts:** Plus Jakarta Sans for headings, DM Sans for body text.
 
@@ -291,7 +334,8 @@ A white, black and light-blue look, following the manager's reference design.
 - Rounded cards with soft shadows, and black pill buttons
 - Tabs styled like a segmented switch, with the active tab in black
 - A "Need help now?" pill with a small red dot, like a notification bell
-- A friendly sky-blue mascot on the Welcome screen that waves and floats
+- Tetherling, a friendly cloud-shaped mascot, on the Welcome screen and in the dashboard tour
+- The "tether." logo in purple, while the rest of the app stays white, black and light blue
 - Code-drawn illustrations for each challenge (no photos, faceless people)
 
 ### Motion
@@ -299,6 +343,8 @@ A white, black and light-blue look, following the manager's reference design.
 - The Welcome screen band scrolls edge to edge and pauses on hover
 - Buttons glow softly and lift on hover. Cards lift on hover.
 - The desktop sidebar slides open on hover
+- Tetherling floats gently and pops softly when its expression changes
+- Mouse-wheel and keyboard scrolling glide smoothly (using the small open-source library Lenis). Phones and trackpads keep their own natural scrolling, and each new page starts at the top.
 - All motion turns off when the device's "reduce motion" setting is on
 
 ### Responsive behaviour
@@ -309,6 +355,7 @@ A white, black and light-blue look, following the manager's reference design.
 - Visible keyboard focus outlines, and the sidebar opens with the keyboard
 - Buttons use proper roles (radio, checkbox, switch, tab) and states
 - Illustrations and the score ring have text descriptions for screen readers
+- The dashboard tour is a labelled dialog with focus handling, Esc to close and announced steps
 - Plain, gentle language throughout
 
 ---
@@ -319,7 +366,7 @@ A white, black and light-blue look, following the manager's reference design.
 - **Not clinical.** The score is labelled an untested self-reflection, not a diagnosis. Draft questions are marked as needing validation with established measures, permissions and psychometric testing.
 - **No pressure.** No streaks, leaderboards, red warnings or good/bad labels. The suggested action never claims it will raise the score.
 - **Consent.** Users must confirm they are 18 or older. Match is opt-in and needs both students to accept.
-- **Minimal data.** Nickname only, with no real names. Answers stay in the browser tab and are never sent anywhere.
+- **Minimal data.** Nickname only, with no real names. Answers stay in the browser tab and are never sent anywhere. The only longer-lived item is the "tour finished" marker, which holds no personal information.
 - **Help is always one tap away.** Support contacts are reachable from every screen without onboarding.
 - **Peer support boundaries.** Listeners must be selected, trained and supervised, and must not diagnose, provide therapy or promise absolute confidentiality.
 
@@ -343,12 +390,14 @@ These need real information before the prototype is shown as final.
 | Challenge steps and messages (except The Overdue Hello) | Challenge pages | Drafts to review |
 | 12 result actions and suggestion tags | `lib/result.ts`, `lib/suggest.ts` | Drafts to review |
 | English translations of the Bisaya messages | You → Score | To review |
+| Dashboard tour wording (5 steps) | Tour | Team to review. Step 4 says "Tether Circles and peer matching", while the rest of the app says "TETHER Circles" and "TETHER Match". |
 
 ---
 
 ## 12. Limitations
 
 - **Tab-only memory.** Answers survive a reload but are cleared when the browser tab closes. Nothing carries over to another tab or device.
+- **The tour marker lasts longer.** The "tour finished" marker lives in the browser's local storage, so it stays after the tab closes. A tester who has already finished the tour on a computer won't see it start by itself again on that browser, but can replay it with **Take the tour**, or clear the site's data to reset it.
 - **No real comparison over time.** "Last week" is always sample data.
 - **Not built:** messaging, live peer support, real events, accounts, notifications and the full challenge recommendation system. The Challenges tab filters only by time. Comfort level, goals, history and feedback are noted as future inputs.
 - **Bisaya** covers only the score result message.
@@ -389,11 +438,24 @@ Built in an AI-assisted session in the Kiro IDE, working through the team's brie
 | `c0f1d31` | 2026-12-26 | Box text starts at the top |
 | `b56f24c` | 2026-12-26 | Merge: white theme brought into `main` |
 | `e6f3f81` | 2026-12-26 | Human Connection Score result screen |
+| `79ee584` | 2026-12-26 | Guided reconnection challenges (why, little steps, suggested message with Copy) |
+| `e2ca121` | 2026-12-26 | Challenge illustrations; header text kept at the top |
+| `14d4250` | 2026-12-26 | Prototype documentation (this file) and README |
+| `fa713f2` | 2026-12-26 | Smooth scrolling (Lenis) |
+| `fb3e980` | 2026-12-26 | Removed a stray type-check log committed by mistake |
+| `270be6f` | 2026-12-26 | Answers kept after a page reload (session storage); wording updated |
+| `7915831` | 2026-12-26 | "What makes connecting hard?": Continue disabled until something is chosen, so Skip has a purpose |
+| `016d28a` | 2026-12-26 | *Juliah, branch `feat/tether-branding-onboarding`:* first version of the brand identity, Tetherling mascot and onboarding walkthrough |
+| `f3b190c` | 2026-12-26 | *Juliah:* narrowed to the logo colour, the Tetherling mascot and a dashboard-only tour. The landing page, dashboard, theme, fonts and docs were restored to match `main`. |
+| `bace0db` | 2026-12-26 | *Juliah:* supplied Tetherling artwork (`public/mascot`), tap-to-change expressions on the Welcome screen, and the spotlight tour that starts right after the profile is created |
+| `b040f8e` | 2026-12-26 | *Merge of `feat/tether-branding-onboarding` into `main`:* Tetherling mascot, purple logo and dashboard spotlight tour |
 
-### Latest changes (committed with this document)
-- Guided challenges: why try this, 3 little steps, a suggested message with Copy, and "I've done it"
-- An illustration for every challenge on the challenge page, the Explore cards and Today
-- Challenge header text kept at the top, with time, place and effort at the bottom
+### Recent changes in detail
+- **Guided challenges:** why try this, 3 little steps, a suggested message with Copy, and "I've done it", plus an illustration for every challenge
+- **Smooth scrolling:** gliding mouse-wheel and keyboard scrolling with Lenis, and a solid-colour header and bars (the see-through blur caused stutter)
+- **Answers survive a reload:** the nickname and other answers were lost on a full page reload, so Profile showed a blank name. They now live in the tab's session storage.
+- **"What makes connecting hard?":** Continue needs at least one choice, otherwise use Skip
+- **Tetherling and the dashboard tour (Juliah):** the new mascot, the five-step spotlight tour, the **Take the tour** button and the purple "tether." logo colour. The earlier code-drawn waving mascot (`Mascot.tsx`) was removed.
 
 ### Key decisions
 
@@ -402,14 +464,19 @@ Built in an AI-assisted session in the Kiro IDE, working through the team's brie
 | One score instead of two | The 4-question formula replaced an earlier four-dimension sample score, to avoid confusion. |
 | 8 menu items → 5 destinations | The manager found 8 icons overwhelming. |
 | Purple theme → white, black and light blue | The manager's reference design. |
-| Illustrations drawn in code | No licensing issues and no invented people. |
+| Challenge illustrations drawn in code | No licensing issues and no invented people. |
 | Sample data always labelled | The brief forbids inventing contacts, users or results. |
+| Answers kept in session storage | A full page reload wiped the nickname. Session storage fixes that while nothing is sent anywhere and the browser clears it when the tab closes. |
+| Smooth scrolling with Lenis | Plain CSS can't soften a Windows mouse wheel, which moves in fixed steps. |
+| Tetherling uses supplied artwork | It replaced the earlier code-drawn mascot with the team's own mascot art. |
+| Tour only on the dashboard | It never appears on the public Welcome page, and it starts right after a new profile is created. |
+| Purple logo only | The brand purple applies to the "tether." logo. The rest of the app keeps the manager's white, black and light-blue theme. |
 
 ---
 
 ## 14. Technical reference
 
-**Stack:** Next.js 15 (App Router), React 19, TypeScript and plain CSS. No other libraries.
+**Stack:** Next.js 15 (App Router), React 19, TypeScript and plain CSS (plus CSS modules for the mascot and the tour). The only extra library is Lenis, for smooth scrolling.
 
 ```
 app/
@@ -426,9 +493,15 @@ app/
   template.tsx             Page fade-in on navigation
 components/
   screens/                 Score, Profile, Journey, Settings, Challenges, Campus, Circles, Match, PeerSupport
-  AppState.tsx             In-memory state (nothing saved)
-  Nav.tsx  Tabs.tsx  FlowTop.tsx  HelpLink.tsx  SupportNudge.tsx
-  ScoreRing.tsx  ChallengeArt.tsx  Mascot.tsx  Marquee.tsx  TetherLogo.tsx  UpcomingActivities.tsx  Icons.tsx
+  AppState.tsx             App state, kept in the browser tab's session storage
+  Nav.tsx  Tabs.tsx  FlowTop.tsx  HelpLink.tsx  SupportNudge.tsx  PageTransition.tsx  SmoothScroll.tsx
+  ScoreRing.tsx  ChallengeArt.tsx  Marquee.tsx  TetherLogo.tsx  UpcomingActivities.tsx  Icons.tsx
+  TetherlingMascot.tsx     The mascot (one image per expression), with TetherlingMascot.module.css
+  InteractiveTetherling.tsx  Tap-to-change mascot on the Welcome screen
+  DashboardTour.tsx        The five-step spotlight tour (STEPS list at the top), with DashboardTour.module.css
+  ReplayTourButton.tsx     "Take the tour" button in the app header
+public/
+  mascot/                  Tetherling artwork: neutral, happy, wink, curious, excited (.webp and original .svg)
 lib/
   data.ts                  Content: questions, options, challenges, circles, contacts, sample events
   result.ts                Score result rules (change, messages, insight, action)
@@ -436,6 +509,8 @@ lib/
 docs/
   PROTOTYPE_DOCUMENTATION.md   This file
 ```
+
+**Housekeeping note:** `app/globals.css` still contains the styles for the earlier waving mascot (the `.mascot-*` rules). Nothing uses them any more, and they can be removed safely.
 
 **Where to change content**
 
@@ -446,6 +521,10 @@ docs/
 | Suggestion tags and points | `lib/suggest.ts` |
 | Colours and spacing | `:root` at the top of `app/globals.css` |
 | Sidebar items and subtitles | `components/Nav.tsx` |
+| Tour steps, wording and what each step highlights | `STEPS` in `components/DashboardTour.tsx` |
+| Mascot artwork | `public/mascot/` |
+| How soft the scrolling feels | `lerp` in `components/SmoothScroll.tsx` (lower is softer) |
+| Logo colour | `--logo-purple` in `app/globals.css` |
 
 ---
 
@@ -458,3 +537,4 @@ docs/
 - Expand Bisaya to the whole app
 - Extend challenge recommendations to use comfort level, goals, past activities and feedback
 - Test with students for usability and accessibility
+- Review the tour wording (for example, align "Tether Circles and peer matching" with the feature names)
