@@ -19,9 +19,18 @@ const DEMO_OPTIONS: { id: Trend; label: string }[] = [
   { id: "first", label: "First check-in" },
 ];
 
+// "Does this number feel true to you?" The student, not the number, is the judge.
+// Their answer is only for their own self-awareness: it never changes the score and nobody else sees it.
+const FEELINGS = [
+  { id: "right", label: "About right", reply: "Good to know. You are the best judge of your own connections." },
+  { id: "high", label: "Higher than I feel", reply: "That's useful to notice. Your own sense matters more than the number. A few words below can help." },
+  { id: "low", label: "Lower than I feel", reply: "That's useful to notice. The number is only four quick answers, so it can miss things. How you feel matters more." },
+  { id: "unsure", label: "Not sure", reply: "That's okay. It can take time to know. You can check in again anytime." },
+] as const;
+
 // Feature 1: Human Connection Score, result screen.
 export default function Score() {
-  const { answers, setAnswer, goals } = useAppState();
+  const { answers, setAnswer, goals, note, setNote, scoreFeeling, setScoreFeeling } = useAppState();
   const { answered, total } = useScores();
 
   const [lang, setLang] = useState<Lang>("en");
@@ -55,6 +64,9 @@ export default function Score() {
   const points = previous === null ? 0 : Math.abs(total - previous);
   const actions = actionsFor(given, goals);
   const action = actions[actionIndex % actions.length];
+  // The answer only counts for the score it was given for, so a retake starts fresh.
+  const feeling = scoreFeeling && scoreFeeling.score === total ? scoreFeeling.value : null;
+  const feelingReply = FEELINGS.find((f) => f.id === feeling)?.reply;
 
   return (
     <div className="page">
@@ -68,6 +80,7 @@ export default function Score() {
           <ScoreRing value={total} />
           <div className="stack">
             <p className="small">{SCORE_DISCLAIMER}</p>
+            <p className="small">A snapshot of how you feel right now, not a grade. There is no target score.</p>
             <Link href="/how-it-works" className="btn-link">How is this calculated?</Link>
           </div>
         </div>
@@ -117,6 +130,45 @@ export default function Score() {
             )}
           </div>
         )}
+      </section>
+
+      {/* Your own view: you are the judge of your connections, not the number. Never scored or analysed. */}
+      <section className="panel result-block">
+        <p className="eyebrow">YOUR OWN VIEW</p>
+        <h2 className="h3">Does this number feel true to you?</h2>
+        <div className="stack" role="radiogroup" aria-label="Does this number feel true to you?">
+          {FEELINGS.map((f) => (
+            <button
+              key={f.id}
+              role="radio"
+              aria-checked={feeling === f.id}
+              className="option"
+              onClick={() => setScoreFeeling({ score: total, value: f.id })}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        {feelingReply && <p className="small" aria-live="polite">{feelingReply}</p>}
+        <div className="field">
+          <label htmlFor="score-note">In your own words (optional)</label>
+          <textarea
+            id="score-note"
+            value={note}
+            maxLength={1000}
+            placeholder="What's been on your mind about your connections lately?"
+            onChange={(e) => setNote(e.target.value)}
+          />
+          <p className="small">Only you can see this. It isn&apos;t scored or analysed, and it stays in this browser tab.</p>
+        </div>
+      </section>
+
+      <section className="callout warm result-block">
+        <strong>Good to remember</strong>
+        <p>
+          Feeling disconnected, having misunderstandings and even conflicts are a normal part of relationships, and they
+          can help us learn and grow. A lower number is not a bad result.
+        </p>
       </section>
 
       <SupportNudge />

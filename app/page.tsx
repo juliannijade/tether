@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HelpLink from "@/components/HelpLink";
+import SoundToggle from "@/components/SoundToggle";
 import InteractiveTetherling from "@/components/InteractiveTetherling";
 import Marquee from "@/components/Marquee";
 
@@ -23,7 +24,7 @@ export default function Welcome() {
         </div>
       </main>
       {/* Floats in the bottom-right corner, always reachable */}
-      <div className="welcome-help"><HelpLink /></div>
+      <div className="welcome-help"><SoundToggle /><HelpLink /></div>
     </div>
   );
 }

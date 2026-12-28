@@ -541,3 +541,16 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--ac
 /* Challenge illustrations: full width of the card, gentle rounded corners. */
 .challenge-art { display: block; width: 100%; height: auto; border-radius: 18px; margin-bottom: 6px; }
 .card .challenge-art { margin: -4px 0 4px; }
+
+/* ---------- Calm sound ---------- */
+.sound-btn {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; flex: none;
+  background: #fff; color: var(--muted); border: 1px solid var(--line); box-shadow: var(--soft-shadow);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.sound-btn:hover { color: var(--ink); transform: translateY(-1px); }
+.sound-btn.is-on { background: var(--logo-purple); color: #fff; border-color: transparent; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.welcome-help { display: flex; align-items: center; gap: 10px; }
+.volume-row { display: grid; gap: 8px; }
+.volume { width: 100%; accent-color: var(--logo-purple); }

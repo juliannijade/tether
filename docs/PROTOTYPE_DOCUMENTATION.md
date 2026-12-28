@@ -191,6 +191,17 @@ A calendar-style card on Today, requested by the manager. Each row shows a date 
 ### Support
 Four urgent and professional contacts (emergency services, crisis hotline, university guidance and counselling office, university health service), each marked **[to be confirmed]**, then Peer Support (Planned). Reachable without onboarding.
 
+### Calm sound (optional)
+A soft, relaxing ambience that students can turn on or off, to make the app feel calm and welcoming.
+
+- **Off by default.** It only plays after the student taps a sound button. Browsers don't allow sound before a click anyway, and unexpected sound would not feel safe or welcoming.
+- **Where to turn it on:** a small round speaker button on every screen (Welcome, the onboarding screens and the app header), and a **Calm sound** switch with a **Volume** slider in **You → Settings**.
+- **What it sounds like:** a slow, soft chord that drifts gently through four chords (C → Am → F → G, about 20 seconds each), with a quiet bell note every 8 to 16 seconds, warmed by a low-pass filter and a soft reverb. It is always quiet: the loudest it can get is a low background level.
+- **Behaviour:** it fades in over about 3 seconds and out over about 1.4 seconds. It keeps playing as the student moves between screens, pauses automatically when the browser tab is hidden, and stops completely when switched off.
+- **How it is made:** generated live in the browser with the built-in Web Audio feature (`lib/ambient.ts`). There are **no audio files**, so there is nothing to license, download or host, it works offline, and it never repeats with an audible seam. The sound is original.
+- **Not saved:** the on/off choice and the volume reset when the page reloads, because browsers require a fresh tap before sound can start.
+- **If a browser can't play audio,** the sound buttons are hidden and Settings says sound isn't available.
+
 ### Tetherling and the dashboard tour
 *Added by Juliah (branch `feat/tether-branding-onboarding`, merged in `b040f8e`).*
 
@@ -261,6 +272,8 @@ Challenges, goals and interests **never** change the score. A "How is this calcu
 | 3 | Motivational line | One of four messages, with an English / Bisaya toggle (below) |
 | 4 | Insight | "Strongest: … Room to grow: …", or "Your four answers are even." |
 | 5 | One thing to try | One sample action, with **I'll try it** and **Show another** |
+| + | Your own view | "Does this number feel true to you?" (about right / higher than I feel / lower than I feel / not sure) and an optional "In your own words" box. Neither is scored, analysed or shared, and the answer only applies to the score it was given for. |
+| + | Good to remember | "Feeling disconnected, having misunderstandings and even conflicts are a normal part of relationships… A lower number is not a bad result." |
 
 The support contacts line and link appear below these. A **Demo** switch (Up, Same, Down, First check-in) lets testers see every message. A **Try with sample answers** button fills in 4, 5, 3, 4 for demonstrations.
 
@@ -346,6 +359,7 @@ A white, black and light-blue look, following the manager's reference design.
 - Buttons glow softly and lift on hover. Cards lift on hover.
 - The desktop sidebar slides open on hover
 - Tetherling floats gently and pops softly when its expression changes
+- An optional calm sound (off by default) adds a relaxing ambience
 - Mouse-wheel and keyboard scrolling glide smoothly (using the small open-source library Lenis). Phones and trackpads keep their own natural scrolling, and each new page starts at the top.
 - All motion turns off when the device's "reduce motion" setting is on
 
@@ -385,9 +399,63 @@ The brief asks that everyone feels safe, welcome and free to express themselves 
 - **No real names, photos or personal details.** A nickname and a year level are all that is asked for.
 - **Gentle tone.** Friendly mascot, plain language, soft colours, and no red warnings, streaks, rankings or good/bad labels.
 - **Circle promise (draft).** Everyone belongs, listen kindly without judging, and nobody has to share.
+- **Calm, never surprising.** The optional calm sound is off by default, quiet, and can be turned off from any screen.
 - **Help is never hidden.** "Need help now?" is on every screen.
 
 **Still needed before launch:** real community guidelines, a way to report concerns, trained facilitators for the circles, and moderation of anything students write to each other. The prototype has none of these because it has no messaging.
+
+### Self-awareness, not score optimization
+
+*This section answers questions raised in review about the Human Connection Score (HCS).*
+
+**The principle.** The HCS is a mirror for self-awareness and personal growth. It is not a goal to optimize. A higher number is not a measure of success, and a lower number is not a failure.
+
+**Question 1: How can the HCS reflect a person's real situation rather than their ability to give desirable answers?**
+
+The HCS is self-reported, so it can never be fully protected from people answering the way they think they should. What the design does about it:
+
+- **Remove the reasons to inflate.** The score is private. It is never shared, ranked, compared, rewarded or seen by the university, and it unlocks nothing. With nothing to gain, there is little reason to exaggerate. The screens say this plainly.
+- **Let the student be the judge.** After the score, the student is asked "Does this number feel true to you?" (about right, higher than I feel, lower than I feel, not sure). Their own sense is treated as more important than the number.
+- **Keep the score honest about itself.** It is labelled "An untested self-reflection, not a diagnosis", described as a snapshot, and the "How is this calculated?" page lists what can move it (a hard week, exams, a new campus, wanting to look a certain way).
+- **Show change in context.** Over time, compare a person with their own earlier check-ins, never with other people.
+
+*Planned for the final version, with the research team:*
+- Replace the four draft questions with established measures, with permission and psychometric validation (examples: the UCLA Loneliness Scale, the Multidimensional Scale of Perceived Social Support, the Lubben Social Network Scale, the De Jong Gierveld Loneliness Scale).
+- Include some reverse-worded items (for example "I often feel left out"), which makes it harder to answer on autopilot or to pick only the "good" end of every scale.
+- Test for socially desirable responding (for example with a short social desirability scale) during validation, not in the live app.
+
+**Would reflective, essay-type questions be more meaningful? How would they be evaluated objectively?**
+
+They are more meaningful, but they should **not be evaluated by the system**. Scoring free text objectively is not realistic here:
+- Reading words as a number needs either AI or text analysis (which the brief rules out, and which misreads Bisaya, Taglish, humour and understatement), or human raters (slow, subjective and a serious privacy risk for personal writing).
+- A score drawn from someone's private words would also add pressure to write "correctly".
+
+So the prototype keeps the two kinds of answer separate:
+- **Ratings** give a simple number that can be tracked over time.
+- **Reflection** is an optional box, "In your own words", on the result screen. It is for the student's own self-awareness. It is never scored, analysed or shared, and it stays in the browser tab.
+
+*If reflections are ever used for research,* that should be a separate, consented study using standard qualitative methods: trained coders working from a written coding guide, two people coding the same sample, and a check of how often they agree (for example Cohen's kappa), with the words anonymised.
+
+**Question 2: Why encourage a high HCS, and how can the app tell unhealthy disconnection from normal challenges without making a low score feel bad?**
+
+The app should not encourage a high score, and the prototype is built not to:
+- There is **no target score**. The result screen says "A snapshot of how you feel right now, not a grade. There is no target score."
+- **No rankings, streaks, badges or rewards** are attached to the score, and nothing unlocks at a certain number.
+- The one suggested action is gentle and optional ("One thing to try"), and never claims it will raise the score.
+- The result screen says: "Feeling disconnected, having misunderstandings and even conflicts are a normal part of relationships, and they can help us learn and grow. A lower number is not a bad result."
+- The score does not decide what the student does next. Their own goals do.
+
+**On telling normal challenges from unhealthy disconnection:** a four-question self-rating **cannot** do this, and it should not pretend to. One low number can mean a rough week, exams or a new campus. The HCS is not a screening or diagnostic tool, and the brief rules out risk detection. What the app does instead:
+- It **normalizes** the experience, so a low number never reads as a verdict.
+- It **never labels** a number as good or bad.
+- It keeps **support contacts one tap away** on every screen, so anyone who feels it is more than a rough patch can reach a person without being judged by an app.
+- It lets the student **say it in their own words**.
+
+*For the final version, with guidance counsellors and psychologists:* decide whether a short, clearly non-diagnostic self-reflection about how long this has lasted and how much it affects daily life would help students decide whether to reach out. That needs professional input and ethical review before it is built.
+
+**Decisions for the team**
+- The leader's brief set some wording that can still read as "keep improving". Review whether to soften: the "Misaka og 12 puntos… Padayon!" and "Keep going!" lines for an increase, the insight label "Room to grow", and the "+12 since last week" headline. Suggested alternatives: describe a change without praise or alarm (for example "Your number is 12 higher than last week"), and rename "Room to grow" to "Something to notice".
+- Consider showing the score as a gentle band or range (for example "mostly connected", "mixed", "feeling distant") next to or instead of an exact number, so small changes aren't over-read.
 
 ### Principles
 
@@ -419,6 +487,8 @@ These need real information before the prototype is shown as final.
 | Challenge steps and messages (except The Overdue Hello) | Challenge pages | Drafts to review |
 | 12 result actions and suggestion tags | `lib/result.ts`, `lib/suggest.ts` | Drafts to review |
 | English translations of the Bisaya messages | You → Score | To review |
+| "Does this feel true to you?" options, "In your own words" prompt, "Good to remember" and "What this number can and can't tell you" wording | You → Score, How is this calculated? | New wording to review |
+| Calm sound (chords, bell timing, volume) | Sound buttons, Settings | Not yet tested by ear with students. Needs a listen and review. |
 | Dashboard tour wording (5 steps) | Tour | Team to review. Step 4 says "tether Circles and peer matching", while the rest of the app says "tether Circles" and "tether Match". |
 | Circle promise (3 house rules) | Connect → Circles | Draft to review |
 | Consent welcome line | Consent | Wording to review |
@@ -427,6 +497,7 @@ These need real information before the prototype is shown as final.
 
 ## 12. Limitations
 
+- **Self-report only.** The score depends on what the student chooses to answer. The design lowers the pressure to answer "well" (private, no rewards, "does this feel true?" check), but it can't remove it. Real validation is needed (see [section 10](#self-awareness-not-score-optimization)).
 - **Tab-only memory.** Answers survive a reload but are cleared when the browser tab closes. Nothing carries over to another tab or device.
 - **The tour marker lasts longer.** The "tour finished" marker lives in the browser's local storage, so it stays after the tab closes. A tester who has already finished the tour on a computer won't see it start by itself again on that browser, but can replay it with **Take the tour**, or clear the site's data to reset it.
 - **No real comparison over time.** "Last week" is always sample data.
@@ -527,6 +598,7 @@ components/
   screens/                 Score, Profile, Journey, Settings, Challenges, Campus, Circles, Match, PeerSupport
   AppState.tsx             App state, kept in the browser tab's session storage
   Nav.tsx  Tabs.tsx  FlowTop.tsx  HelpLink.tsx  SupportNudge.tsx  PageTransition.tsx  SmoothScroll.tsx
+  SoundProvider.tsx  SoundToggle.tsx   Calm sound: on/off state, volume, and the speaker button
   ScoreRing.tsx  ChallengeArt.tsx  Marquee.tsx  TetherLogo.tsx  UpcomingActivities.tsx  Icons.tsx
   TetherlingMascot.tsx     The mascot (one image per expression), with TetherlingMascot.module.css
   InteractiveTetherling.tsx  Tap-to-change mascot on the Welcome screen
@@ -539,6 +611,7 @@ lib/
   data.ts                  Content: questions, options, challenges, circles, contacts, sample events
   result.ts                Score result rules (change, messages, insight, action)
   suggest.ts               Profile suggestion rules
+  ambient.ts               The calm sound engine (Web Audio, no audio files)
 docs/
   PROTOTYPE_DOCUMENTATION.md   This file
 ```
@@ -559,6 +632,7 @@ docs/
 | Mascot artwork | `public/mascot/` |
 | How soft the scrolling feels | `lerp` in `components/SmoothScroll.tsx` (lower is softer) |
 | Logo colour | `--logo-purple` in `app/globals.css` |
+| The calm sound (chords `CHORDS`, bell notes `BELLS`, loudest level `MAX_LEVEL`, fade times) | `lib/ambient.ts` |
 
 ---
 
@@ -572,4 +646,4 @@ docs/
 - Extend challenge recommendations to use comfort level, goals, past activities and feedback
 - Test with students for usability and accessibility
 - Review the tour wording (for example, align "tether Circles and peer matching" with the feature names)
-- Consider an optional, off-by-default calm sound or music, using original or properly licensed audio, if the team wants it
+- Listen to the calm sound with real students and adjust it (chords, bell frequency, volume), or replace it with original or properly licensed recorded music if the team prefers
