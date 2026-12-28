@@ -1,4 +1,4 @@
-# tether. — Prototype Documentation
+# tether — Prototype Documentation
 
 **The Human Reconnection Platform** · *Life is better, connected.*
 
@@ -37,7 +37,7 @@ A clickable, frontend-only prototype that helps university students in Cebu refl
 
 ## 1. Purpose and scope
 
-tether. helps students notice how connected and included they feel, then guides them toward small offline actions such as saying hello, having a coffee, or joining a study session.
+tether helps students notice how connected and included they feel, then guides them toward small offline actions such as saying hello, having a coffee, or joining a study session.
 
 **In scope (this prototype)**
 
@@ -107,7 +107,7 @@ Open the address shown in the terminal (usually http://localhost:3000).
 
 | Step | Screen | Route | What the student does |
 |---|---|---|---|
-| 1 | Welcome | `/` | Sees Tetherling the mascot (floats gently, and changes expression each time it's tapped), the "tether. ✦ THE HUMAN RECONNECTION PLATFORM" band and "Life is better, connected." Taps **Get started**. |
+| 1 | Welcome | `/` | Sees Tetherling the mascot (floats gently, and changes expression each time it's tapped), the "tether ✦ THE HUMAN RECONNECTION PLATFORM" band and "Life is better, connected." Taps **Get started**. |
 | 2 | Consent | `/consent` | Reads 4 short points and ticks **I am 18 or older** to continue. |
 | 3 | Feature guide | `/guide` | Three cards: *What we measure*, *Challenges* and *Support* (peer support marked Planned). Can be skipped, and reopened from Settings. |
 | 4 | About me | `/about` | Enters a nickname, picks a year level and taps any interests. Nickname and year level are required. |
@@ -144,7 +144,7 @@ The sidebar was reduced from 8 items to **5 destinations**, following the manage
 The seven features follow the leader's feature brief.
 
 ### Feature 1 — Human Connection Score
-TETHER's signature feature, "like a fitness tracker for your social wellness". See [section 7](#7-human-connection-score).
+tether's signature feature, "like a fitness tracker for your social wellness". See [section 7](#7-human-connection-score).
 
 ### Feature 2 — Reconnection Challenges
 Six small offline actions. Each challenge page guides the student step by step, so they aren't overwhelmed.
@@ -168,17 +168,19 @@ Each challenge page shows, in order:
 
 No photos, proof or public posting are required. The Challenges tab can filter by available time (Any, 5 min, up to 15 min, up to 30 min).
 
-### Feature 3 — TETHER Circles
+### Feature 3 — tether Circles
 Eight small, purpose-driven communities: Fresh Start, The Study Club, After Class, Creative Minds, Working Together, Active Together, Away From Home and Open Conversations. Each shows "Small group · 4–8 people" and "Session times [to be confirmed]". Tapping **I'm interested** is a demo only: no one is notified, and there are no member lists or chats.
+
+A **circle promise** (marked Draft) sits above the circles so every group feels welcoming: everyone belongs whatever their course, year, background or confidence; listen kindly with no judging; nobody has to share, and passing is always okay. These are draft house rules, not a moderation system.
 
 ### Feature 4 — Supervised Peer Support (Planned)
 Shown as a five-step pathway: student requests support → trained peer listener → peer support → professional referral → qualified professional supervision. It lists what peer listeners will do (be selected, trained and supervised; listen, follow up and refer) and will not do (diagnose, provide therapy, promise absolute confidentiality). The request button is disabled and marked Planned.
 
-### Feature 5 — TETHER Match (opt-in)
+### Feature 5 — tether Match (opt-in)
 Off until the student turns it on. Shows one **sample profile** (Alex, UP Cebu, 3rd year; Coffee, Marketing, Fitness), "Why you might connect" and a suggested first activity. Both students must accept before messaging would open, and a demo button shows the "both accepted" state. Messaging itself is not built. Matching is described as prioritizing shared goals, interests, schedules, comfort levels and consent, not appearance or popularity.
 
-### Feature 6 — TETHER Campus
-Filters for organization events, wellness activities, study sessions, volunteer opportunities and TETHER-hosted experiences. Every listing is a "Sample activity" with name, host, date and place marked [to be confirmed]. Hosting your own activity is marked Planned.
+### Feature 6 — tether Campus
+Filters for organization events, wellness activities, study sessions, volunteer opportunities and tether-hosted experiences. Every listing is a "Sample activity" with name, host, date and place marked [to be confirmed]. Hosting your own activity is marked Planned.
 
 ### Feature 7 — My Connection Journey
 A private monthly report ("December, a little closer.") with illustrative numbers (8 challenges, 3 campus activities, 4 reconnections, 2 circle sessions) and an illustrative 4-week chart. A "This visit" section lists the challenges and circles from the current session.
@@ -207,7 +209,7 @@ A five-step spotlight tour led by Tetherling. The screen is dimmed except for th
 | 1 | Hi, I'm Tetherling! | The greeting row | happy |
 | 2 | Your Human Connection Score | The score card (Today) or the score panel (Profile) | curious |
 | 3 | Reconnection Challenges | The suggested challenge (Today) or the first suggested activity (Profile) | excited |
-| 4 | Connect and Tether Circles | **Connect** in the navigation | wink |
+| 4 | Connect and tether Circles | **Connect** in the navigation | wink |
 | 5 | Explore, Support and You | **Explore** and **Support** in the navigation | happy |
 
 **When it runs**
@@ -326,7 +328,7 @@ A white, black and light-blue look, following the manager's reference design.
 | Light blue | `#7cc4ff` | Accents, illustrations |
 | Blue | `#2f8cf0` | Score ring, bars, chart, link hover |
 | Tint | `#e8f2ff` | Tags, notes, info boxes |
-| Logo purple | `#5b46f6` | The "tether." wordmark in the sidebar, the app header and the logo lockup, and the "Take the tour" button |
+| Logo purple | `#5b46f6` | The "tether" wordmark in the sidebar, the app header and the logo lockup, and the "Take the tour" button |
 
 **Fonts:** Plus Jakarta Sans for headings, DM Sans for body text.
 
@@ -335,7 +337,7 @@ A white, black and light-blue look, following the manager's reference design.
 - Tabs styled like a segmented switch, with the active tab in black
 - A "Need help now?" pill with a small red dot, like a notification bell
 - Tetherling, a friendly cloud-shaped mascot, on the Welcome screen and in the dashboard tour
-- The "tether." logo in purple, while the rest of the app stays white, black and light blue
+- The "tether" logo in purple, while the rest of the app stays white, black and light blue
 - Code-drawn illustrations for each challenge (no photos, faceless people)
 
 ### Motion
@@ -346,6 +348,19 @@ A white, black and light-blue look, following the manager's reference design.
 - Tetherling floats gently and pops softly when its expression changes
 - Mouse-wheel and keyboard scrolling glide smoothly (using the small open-source library Lenis). Phones and trackpads keep their own natural scrolling, and each new page starts at the top.
 - All motion turns off when the device's "reduce motion" setting is on
+
+### Logo (final)
+
+| Part | Details |
+|---|---|
+| Mark | Two overlapping circles, like two people tethered together, with three dots: one in each circle and one where they meet |
+| Wordmark | **tether** in lowercase, with no dot, in Plus Jakarta Sans extra bold |
+| Colour | Logo purple `#5b46f6` |
+| Naming rule | The name is always written **tether**, in lowercase and with no dot, in the logo, in sentences and in feature names: "tether helps you reflect…", "tether Circles", "tether Match", "tether Campus", "tether-hosted experiences". |
+| Where it appears | Sidebar, app header, the scrolling band on the Welcome screen, the browser tab and the page title |
+| Files | `components/TetherLogo.tsx` (the mark, the wordmark and the full lockup with tagline, defined once and reused), `app/icon.svg` (browser-tab icon) and `public/logo/tether-mark.svg` (the mark on its own) |
+
+The tagline, used with the full lockup and in the scrolling band, is **The Human Reconnection Platform**.
 
 ### Responsive behaviour
 - **Phone:** single column with a bottom navigation bar
@@ -361,6 +376,20 @@ A white, black and light-blue look, following the manager's reference design.
 ---
 
 ## 10. Ethics and safety
+
+### A welcoming space for everyone
+The brief asks that everyone feels safe, welcome and free to express themselves in a digital app. The prototype does this through its branding, wording and design, and it does not claim any moderation that doesn't exist yet.
+
+- **Welcome line.** The consent screen opens with "You are welcome here exactly as you are. Share only what feels right, and skip anything you like."
+- **Choice everywhere.** Challenges, goals, interests and the feature guide can be skipped. Match is opt-in and Circles are marked "I'm interested", never "join now". Nobody is told if you pass on a match.
+- **No real names, photos or personal details.** A nickname and a year level are all that is asked for.
+- **Gentle tone.** Friendly mascot, plain language, soft colours, and no red warnings, streaks, rankings or good/bad labels.
+- **Circle promise (draft).** Everyone belongs, listen kindly without judging, and nobody has to share.
+- **Help is never hidden.** "Need help now?" is on every screen.
+
+**Still needed before launch:** real community guidelines, a way to report concerns, trained facilitators for the circles, and moderation of anything students write to each other. The prototype has none of these because it has no messaging.
+
+### Principles
 
 - **Private by default.** The score and journey are only shown to the student, never ranked or compared, and never shared with the university.
 - **Not clinical.** The score is labelled an untested self-reflection, not a diagnosis. Draft questions are marked as needing validation with established measures, permissions and psychometric testing.
@@ -390,7 +419,9 @@ These need real information before the prototype is shown as final.
 | Challenge steps and messages (except The Overdue Hello) | Challenge pages | Drafts to review |
 | 12 result actions and suggestion tags | `lib/result.ts`, `lib/suggest.ts` | Drafts to review |
 | English translations of the Bisaya messages | You → Score | To review |
-| Dashboard tour wording (5 steps) | Tour | Team to review. Step 4 says "Tether Circles and peer matching", while the rest of the app says "TETHER Circles" and "TETHER Match". |
+| Dashboard tour wording (5 steps) | Tour | Team to review. Step 4 says "tether Circles and peer matching", while the rest of the app says "tether Circles" and "tether Match". |
+| Circle promise (3 house rules) | Connect → Circles | Draft to review |
+| Consent welcome line | Consent | Wording to review |
 
 ---
 
@@ -411,7 +442,7 @@ Built in an AI-assisted session in the Kiro IDE, working through the team's brie
 
 ### Before the first feature commit
 - Copied a reference mobile layout (welcome, reflections, mood check-in) into a responsive Next.js app
-- Rebuilt it as the TETHER prototype: an 8-screen flow following the first brief, then the seven features from the leader's brief
+- Rebuilt it as the tether prototype: an 8-screen flow following the first brief, then the seven features from the leader's brief
 
 ### Commit timeline
 
@@ -431,7 +462,7 @@ Built in an AI-assisted session in the Kiro IDE, working through the team's brie
 | `f3da531` | 2026-12-23 | More background stars (later removed) |
 | `3441329` | 2026-12-26 | Five-destination navigation (Today, Explore, Connect, Support, You) |
 | `f958b56` | 2026-12-26 | Feature wording aligned with the product spec |
-| `36993b0` | 2026-12-26 | App renamed to "tether." |
+| `36993b0` | 2026-12-26 | App renamed to "tether" (the dot was removed later) |
 | `b9b36f6` | 2026-12-26 | White, black and light-blue theme; stars removed (on branch `white-theme`) |
 | `d3ad8cd` | 2026-12-26 | 8-step onboarding flow with score and profile |
 | `ecb3a9b` | 2026-12-26 | Upcoming activities calendar on the homepage |
@@ -455,7 +486,7 @@ Built in an AI-assisted session in the Kiro IDE, working through the team's brie
 - **Smooth scrolling:** gliding mouse-wheel and keyboard scrolling with Lenis, and a solid-colour header and bars (the see-through blur caused stutter)
 - **Answers survive a reload:** the nickname and other answers were lost on a full page reload, so Profile showed a blank name. They now live in the tab's session storage.
 - **"What makes connecting hard?":** Continue needs at least one choice, otherwise use Skip
-- **Tetherling and the dashboard tour (Juliah):** the new mascot, the five-step spotlight tour, the **Take the tour** button and the purple "tether." logo colour. The earlier code-drawn waving mascot (`Mascot.tsx`) was removed.
+- **Tetherling and the dashboard tour (Juliah):** the new mascot, the five-step spotlight tour, the **Take the tour** button and the purple "tether" logo colour. The earlier code-drawn waving mascot (`Mascot.tsx`) was removed.
 
 ### Key decisions
 
@@ -470,7 +501,7 @@ Built in an AI-assisted session in the Kiro IDE, working through the team's brie
 | Smooth scrolling with Lenis | Plain CSS can't soften a Windows mouse wheel, which moves in fixed steps. |
 | Tetherling uses supplied artwork | It replaced the earlier code-drawn mascot with the team's own mascot art. |
 | Tour only on the dashboard | It never appears on the public Welcome page, and it starts right after a new profile is created. |
-| Purple logo only | The brand purple applies to the "tether." logo. The rest of the app keeps the manager's white, black and light-blue theme. |
+| Purple logo only | The brand purple applies to the "tether" logo. The rest of the app keeps the manager's white, black and light-blue theme. |
 
 ---
 
@@ -491,6 +522,7 @@ app/
     how-it-works/          How the score is calculated
   globals.css              All styles (theme, layout, components, motion)
   template.tsx             Page fade-in on navigation
+  icon.svg                 Browser-tab icon (the logo mark)
 components/
   screens/                 Score, Profile, Journey, Settings, Challenges, Campus, Circles, Match, PeerSupport
   AppState.tsx             App state, kept in the browser tab's session storage
@@ -502,6 +534,7 @@ components/
   ReplayTourButton.tsx     "Take the tour" button in the app header
 public/
   mascot/                  Tetherling artwork: neutral, happy, wink, curious, excited (.webp and original .svg)
+  logo/                    tether-mark.svg (the logo mark on its own)
 lib/
   data.ts                  Content: questions, options, challenges, circles, contacts, sample events
   result.ts                Score result rules (change, messages, insight, action)
@@ -520,6 +553,7 @@ docs/
 | Result messages, Bisaya text, insight names, result actions | `lib/result.ts` |
 | Suggestion tags and points | `lib/suggest.ts` |
 | Colours and spacing | `:root` at the top of `app/globals.css` |
+| The logo (mark, wordmark, tagline) | `components/TetherLogo.tsx`. The tab icon is `app/icon.svg`. |
 | Sidebar items and subtitles | `components/Nav.tsx` |
 | Tour steps, wording and what each step highlights | `STEPS` in `components/DashboardTour.tsx` |
 | Mascot artwork | `public/mascot/` |
@@ -537,4 +571,5 @@ docs/
 - Expand Bisaya to the whole app
 - Extend challenge recommendations to use comfort level, goals, past activities and feedback
 - Test with students for usability and accessibility
-- Review the tour wording (for example, align "Tether Circles and peer matching" with the feature names)
+- Review the tour wording (for example, align "tether Circles and peer matching" with the feature names)
+- Consider an optional, off-by-default calm sound or music, using original or properly licensed audio, if the team wants it

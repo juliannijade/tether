@@ -3,7 +3,7 @@
   --bg: #f1f2f5;             /* light grey page, so white cards stand out */
   --ink: #0a0a0c;
   --muted: #6c7080;
-  --logo-purple: #5b46f6;    /* tether. logo colour */
+  --logo-purple: #5b46f6;    /* tether logo colour */
   --brand: #0a0a0c;          /* primary actions, active states */
   --accent: #7cc4ff;         /* light blue */
   --accent-deep: #2f8cf0;    /* blue for data, focus rings and links on hover */
@@ -185,7 +185,7 @@ ul, ol { list-style: none; }
   padding: 12px 20px; background: var(--bg);
 }
 .app-header-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--heading); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--logo-purple); }
-/* The brand name inside an all-caps label keeps its lowercase "tether." spelling. */
+/* The brand name inside an all-caps label keeps its lowercase "tether" spelling. */
 .brandword { text-transform: none; letter-spacing: -0.01em; font-size: 1.1em; }
 .app-header-inner { width: 100%; max-width: 600px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
 .app-content { max-width: 640px; margin: 0 auto; padding: 8px 20px 120px; }

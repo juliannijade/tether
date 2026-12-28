@@ -24,7 +24,7 @@ export default function InteractiveTetherling({ className }: { className?: strin
       type="button"
       className={styles.button}
       onClick={() => setTaps((n) => n + 1)}
-      aria-label="Tetherling, the tether. mascot. Tap to change its expression."
+      aria-label="Tetherling, the tether mascot. Tap to change its expression."
     >
       <span className={bounce} style={{ display: "block" }}>
         <TetherlingMascot expression={current.expression} className={className} />

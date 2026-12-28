@@ -3,18 +3,28 @@
 import { useAppState } from "@/components/AppState";
 import { circles } from "@/lib/data";
 
-// Feature 3: TETHER Circles
+// Feature 3: tether Circles
 export default function Circles() {
   const { circles: mine, toggleCircle } = useAppState();
 
   return (
     <div className="page">
       <p className="eyebrow">FEATURE 3</p>
-      <h1 className="title">TETHER Circles</h1>
+      <h1 className="title">tether Circles</h1>
       <p className="body">
         Small, purpose-driven communities instead of traditional social media groups. Facilitated circles start
         with about 4–8 participants per session, so everyone has more chances to take part.
       </p>
+
+      {/* Draft house rules, so every circle feels welcoming. These are guidelines, not a moderation system. */}
+      <section className="callout full">
+        <strong>Our circle promise <span className="badge-planned">Draft</span></strong>
+        <ul className="bullets">
+          <li>Everyone belongs here, whatever your course, year, background or confidence.</li>
+          <li>Listen kindly. There is no judging, and no wrong way to take part.</li>
+          <li>Nobody has to share. Passing is always okay.</li>
+        </ul>
+      </section>
 
       <ul className="grid four full">
         {circles.map((c) => {

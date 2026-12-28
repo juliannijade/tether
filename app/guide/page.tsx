@@ -37,7 +37,7 @@ function Guide() {
       {reopened ? <FlowTop back="/you?tab=settings" /> : <FlowTop back="/consent" step="Step 3 of 8" />}
 
       <div className="guide-head">
-        <h1 className="title">How tether. works</h1>
+        <h1 className="title">How tether works</h1>
         <Link href={exit} className="btn-link">Skip</Link>
       </div>
 

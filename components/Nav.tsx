@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CirclesIcon, CompassIcon, HeartHandIcon, HomeIcon, UserIcon } from "./Icons";
-import { TetherMark } from "./TetherLogo";
+import { TetherWordmark } from "./TetherLogo";
 
 // Five primary destinations. Each one groups related features as tabs on its own page.
 // `also` lists other routes that belong to the destination, so it stays highlighted there.
@@ -22,9 +22,8 @@ export default function Nav() {
 
   return (
     <nav className="nav" aria-label="Main">
-      <Link href="/today" className="nav-brand" aria-label="tether. home">
-        <TetherMark size={26} />
-        <span>tether.</span>
+      <Link href="/today" className="nav-brand" aria-label="tether home">
+        <TetherWordmark size={26} />
       </Link>
       <ul className="nav-list">
         {items.map((it) => {
