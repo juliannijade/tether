@@ -269,7 +269,7 @@ Challenges, goals and interests **never** change the score. A "How is this calcu
 |---|---|---|
 | 1 | Score | Score ring labelled "Connection check", with "An untested self-reflection, not a diagnosis." and the "How is this calculated?" link |
 | 2 | Change | For example "+12 since last week", compared with a **sample previous score of 63**, tagged "Sample data" |
-| 3 | Motivational line | One of four messages, with an English / Bisaya toggle (below) |
+| 3 | Motivational line | One of four messages, with an English / Bisaya toggle (below). Sections 2 and 3 share one box, with the motivational line under the change figure. |
 | 4 | Insight | "Strongest: … Room to grow: …", or "Your four answers are even." |
 | 5 | One thing to try | One sample action, with **I'll try it** and **Show another** |
 | + | Your own view | "Does this number feel true to you?" (about right / higher than I feel / lower than I feel / not sure) and an optional "In your own words" box. Neither is scored, analysed or shared, and the answer only applies to the score it was given for. |

@@ -554,3 +554,6 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--ac
 .welcome-help { display: flex; align-items: center; gap: 10px; }
 .volume-row { display: grid; gap: 8px; }
 .volume { width: 100%; accent-color: var(--logo-purple); }
+
+/* The motivational line sits under the change figure in the same box, separated by a thin line. */
+.result-sub { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; align-items: center; }

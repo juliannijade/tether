@@ -86,18 +86,15 @@ export default function Score() {
         </div>
       </section>
 
-      {/* 2. Change since last week (sample) */}
+      {/* 2 and 3. Change since last week (sample), then the motivational line in English or Bisaya, in one box */}
       <section className="panel result-block">
         <div className="result-row">
           <strong className="h3 change">{changeText(total, previous)}</strong>
           <span className="badge-planned">Sample data</span>
         </div>
         {previous !== null && <p className="small">Compared with a sample previous score of {previous}.</p>}
-      </section>
 
-      {/* 3. Motivational line, English or Bisaya */}
-      <section className="callout result-block">
-        <div className="result-row">
+        <div className="result-row result-sub">
           <p className="lead">{motivation(trend, points, lang)}</p>
           <div className="lang-toggle" role="group" aria-label="Language">
             <button className={`chip${lang === "en" ? " is-on" : ""}`} aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
