@@ -19,7 +19,12 @@ type Saved = {
   done: Record<string, string>;
   circles: string[];
   match: MatchStatus;
+  note: string;
+  scoreFeeling: ScoreFeeling | null;
 };
+
+/** How the student feels about their own number. `score` ties the answer to the score it was given for. */
+export type ScoreFeeling = { score: number; value: "right" | "high" | "low" | "unsure" };
 
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
@@ -52,6 +57,13 @@ type State = {
   toggleCircle: (id: string) => void;
   match: MatchStatus;
   setMatch: (v: MatchStatus) => void;
+
+  // Reflection on the score, for the student's own self-awareness. Never scored or analysed.
+  note: string;
+  setNote: (v: string) => void;
+  scoreFeeling: ScoreFeeling | null;
+  setScoreFeeling: (v: ScoreFeeling | null) => void;
+
   /** Clears what was entered this visit (answers, challenges, goals, reflections, circles, Match). Keeps consent, nickname, year and interests. */
   clearVisit: () => void;
 };
@@ -69,6 +81,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [done, setDone] = useState<Record<string, string>>({});
   const [circles, setCircles] = useState<string[]>([]);
   const [match, setMatch] = useState<MatchStatus>("off");
+  const [note, setNote] = useState("");
+  const [scoreFeeling, setScoreFeeling] = useState<ScoreFeeling | null>(null);
 
   // Restore this tab's answers after a reload. Runs once, after the first render,
   // so the server and the browser start with the same empty values.
@@ -88,6 +102,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         if (s.done && typeof s.done === "object") setDone(s.done);
         if (Array.isArray(s.circles)) setCircles(s.circles);
         if (typeof s.match === "string") setMatch(s.match);
+        if (typeof s.note === "string") setNote(s.note.slice(0, 1000));
+        if (s.scoreFeeling && typeof s.scoreFeeling.score === "number") setScoreFeeling(s.scoreFeeling);
       }
     } catch {
       // Storage blocked or unreadable: carry on with an empty session.
@@ -98,13 +114,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   // Keep this tab's copy up to date. Waits until restore has run, so it never overwrites saved answers with blanks.
   useEffect(() => {
     if (!restored) return;
-    const saved: Saved = { adult, nickname, yearLevel, interests, answers, struggles, goals, done, circles, match };
+    const saved: Saved = { adult, nickname, yearLevel, interests, answers, struggles, goals, done, circles, match, note, scoreFeeling };
     try {
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
     } catch {
       // Storage full or blocked: the app still works for this page view.
     }
-  }, [restored, adult, nickname, yearLevel, interests, answers, struggles, goals, done, circles, match]);
+  }, [restored, adult, nickname, yearLevel, interests, answers, struggles, goals, done, circles, match, note, scoreFeeling]);
 
   const value: State = {
     adult,
@@ -129,7 +145,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     toggleCircle: (id) => setCircles((c) => toggle(c, id)),
     match,
     setMatch,
+    note,
+    setNote: (v) => setNote(v.slice(0, 1000)),
+    scoreFeeling,
+    setScoreFeeling,
     clearVisit: () => {
+      setNote("");
+      setScoreFeeling(null);
       setAnswers([null, null, null, null]);
       setStruggles([]);
       setGoals([]);

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { campusTypes } from "@/lib/data";
 
-// Feature 6: TETHER Campus. No real events, hosts or venues are shown.
+// Feature 6: tether Campus. No real events, hosts or venues are shown.
 export default function Campus() {
   const [type, setType] = useState<string>("All");
   const shown = type === "All" ? campusTypes : campusTypes.filter((t) => t === type);
@@ -11,10 +11,10 @@ export default function Campus() {
   return (
     <div className="page">
       <p className="eyebrow">FEATURE 6</p>
-      <h1 className="title">TETHER Campus</h1>
+      <h1 className="title">tether Campus</h1>
       <p className="body">
         A campus-specific activity discovery platform. Find organization events, wellness activities, study
-        sessions, volunteer opportunities and TETHER-hosted experiences.
+        sessions, volunteer opportunities and tether-hosted experiences.
       </p>
 
       <div className="chips" role="group" aria-label="Activity type">

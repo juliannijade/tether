@@ -74,8 +74,8 @@ const STEPS: Step[] = [
     targets: [['.nav a[href="/connect"]']],
     sides: NAV_SIDES,
     expression: "wink",
-    title: "Connect and Tether Circles",
-    body: "Connect is where you'll find Tether Circles and peer matching: small, welcoming spaces for real-world conversations and shared activities.",
+    title: "Connect and tether Circles",
+    body: "Connect is where you'll find tether Circles and peer matching: small, welcoming spaces for real-world conversations and shared activities.",
   },
   {
     key: "more",

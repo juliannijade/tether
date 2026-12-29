@@ -33,13 +33,13 @@ export default function Settings() {
       <section className="panel">
         <div className="setting-row">
           <div>
-            <strong className="h3">TETHER Match</strong>
+            <strong className="h3">tether Match</strong>
             <p className="small">Opt-in. Turn it off anytime and no suggestions are shown.</p>
           </div>
           <button
             role="switch"
             aria-checked={matchOn}
-            aria-label="TETHER Match"
+            aria-label="tether Match"
             className={`switch${matchOn ? " is-on" : ""}`}
             onClick={() => setMatch(matchOn ? "off" : "on")}
           >
@@ -50,14 +50,14 @@ export default function Settings() {
 
       <section className="panel">
         <strong className="h3">Feature guide</strong>
-        <p className="small">The three-card introduction to what tether. does.</p>
+        <p className="small">The three-card introduction to what tether does.</p>
         <Link href="/guide?reopen=1" className="btn-secondary">View the feature guide</Link>
       </section>
 
       <section className="panel">
         <strong className="h3">Clear this visit</strong>
         <p className="small">
-          Removes your check-in answers, challenge reflections, Circle interests and Match choices from this visit.
+          Removes your check-in answers, your own words about your score, challenge reflections, Circle interests and Match choices from this visit.
         </p>
         <button
           className="btn-secondary"
@@ -68,7 +68,7 @@ export default function Settings() {
       </section>
 
       <p className="small full">
-        tether. is a self-reflection tool. It is not a diagnosis or a substitute for professional care.
+        tether is a self-reflection tool. It is not a diagnosis or a substitute for professional care.
       </p>
     </div>
   );

@@ -3,14 +3,14 @@
 import { useAppState } from "@/components/AppState";
 import { sampleMatch as m } from "@/lib/data";
 
-// Feature 5: TETHER Match (opt-in, sample profile only)
+// Feature 5: tether Match (opt-in, sample profile only)
 export default function Match() {
   const { match, setMatch } = useAppState();
 
   return (
     <div className="page">
       <p className="eyebrow">FEATURE 5</p>
-      <h1 className="title">TETHER Match</h1>
+      <h1 className="title">tether Match</h1>
       <p className="body">
         An opt-in friendship and activity matching system. Instead of swiping through people&apos;s faces, you
         discover potential connections through shared intentions.
@@ -21,7 +21,7 @@ export default function Match() {
           <section className="panel">
             <h2 className="h2">Match is off</h2>
             <p className="body">Turn it on to see a sample connection suggestion.</p>
-            <button className="btn-primary" onClick={() => setMatch("on")}>Turn on TETHER Match</button>
+            <button className="btn-primary" onClick={() => setMatch("on")}>Turn on tether Match</button>
           </section>
           <section className="callout">
             <strong>How Match works</strong>
@@ -87,7 +87,7 @@ export default function Match() {
             Matching prioritizes shared goals, interests, schedules, comfort levels and consent, rather than physical
             appearance or perceived popularity. Both students must accept before private messaging becomes available.
           </p>
-          <button className="btn-link" onClick={() => setMatch("off")}>Turn off TETHER Match</button>
+          <button className="btn-link" onClick={() => setMatch("off")}>Turn off tether Match</button>
         </>
       )}
     </div>

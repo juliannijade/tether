@@ -1,4 +1,4 @@
-# tether. — Prototype Documentation
+# tether — Prototype Documentation
 
 **The Human Reconnection Platform** · *Life is better, connected.*
 
@@ -37,7 +37,7 @@ A clickable, frontend-only prototype that helps university students in Cebu refl
 
 ## 1. Purpose and scope
 
-tether. helps students notice how connected and included they feel, then guides them toward small offline actions such as saying hello, having a coffee, or joining a study session.
+tether helps students notice how connected and included they feel, then guides them toward small offline actions such as saying hello, having a coffee, or joining a study session.
 
 **In scope (this prototype)**
 
@@ -107,7 +107,7 @@ Open the address shown in the terminal (usually http://localhost:3000).
 
 | Step | Screen | Route | What the student does |
 |---|---|---|---|
-| 1 | Welcome | `/` | Sees Tetherling the mascot (floats gently, and changes expression each time it's tapped), the "tether. ✦ THE HUMAN RECONNECTION PLATFORM" band and "Life is better, connected." Taps **Get started**. |
+| 1 | Welcome | `/` | Sees Tetherling the mascot (floats gently, and changes expression each time it's tapped), the "tether ✦ THE HUMAN RECONNECTION PLATFORM" band and "Life is better, connected." Taps **Get started**. |
 | 2 | Consent | `/consent` | Reads 4 short points and ticks **I am 18 or older** to continue. |
 | 3 | Feature guide | `/guide` | Three cards: *What we measure*, *Challenges* and *Support* (peer support marked Planned). Can be skipped, and reopened from Settings. |
 | 4 | About me | `/about` | Enters a nickname, picks a year level and taps any interests. Nickname and year level are required. |
@@ -144,7 +144,7 @@ The sidebar was reduced from 8 items to **5 destinations**, following the manage
 The seven features follow the leader's feature brief.
 
 ### Feature 1 — Human Connection Score
-TETHER's signature feature, "like a fitness tracker for your social wellness". See [section 7](#7-human-connection-score).
+tether's signature feature, "like a fitness tracker for your social wellness". See [section 7](#7-human-connection-score).
 
 ### Feature 2 — Reconnection Challenges
 Six small offline actions. Each challenge page guides the student step by step, so they aren't overwhelmed.
@@ -168,17 +168,19 @@ Each challenge page shows, in order:
 
 No photos, proof or public posting are required. The Challenges tab can filter by available time (Any, 5 min, up to 15 min, up to 30 min).
 
-### Feature 3 — TETHER Circles
+### Feature 3 — tether Circles
 Eight small, purpose-driven communities: Fresh Start, The Study Club, After Class, Creative Minds, Working Together, Active Together, Away From Home and Open Conversations. Each shows "Small group · 4–8 people" and "Session times [to be confirmed]". Tapping **I'm interested** is a demo only: no one is notified, and there are no member lists or chats.
+
+A **circle promise** (marked Draft) sits above the circles so every group feels welcoming: everyone belongs whatever their course, year, background or confidence; listen kindly with no judging; nobody has to share, and passing is always okay. These are draft house rules, not a moderation system.
 
 ### Feature 4 — Supervised Peer Support (Planned)
 Shown as a five-step pathway: student requests support → trained peer listener → peer support → professional referral → qualified professional supervision. It lists what peer listeners will do (be selected, trained and supervised; listen, follow up and refer) and will not do (diagnose, provide therapy, promise absolute confidentiality). The request button is disabled and marked Planned.
 
-### Feature 5 — TETHER Match (opt-in)
+### Feature 5 — tether Match (opt-in)
 Off until the student turns it on. Shows one **sample profile** (Alex, UP Cebu, 3rd year; Coffee, Marketing, Fitness), "Why you might connect" and a suggested first activity. Both students must accept before messaging would open, and a demo button shows the "both accepted" state. Messaging itself is not built. Matching is described as prioritizing shared goals, interests, schedules, comfort levels and consent, not appearance or popularity.
 
-### Feature 6 — TETHER Campus
-Filters for organization events, wellness activities, study sessions, volunteer opportunities and TETHER-hosted experiences. Every listing is a "Sample activity" with name, host, date and place marked [to be confirmed]. Hosting your own activity is marked Planned.
+### Feature 6 — tether Campus
+Filters for organization events, wellness activities, study sessions, volunteer opportunities and tether-hosted experiences. Every listing is a "Sample activity" with name, host, date and place marked [to be confirmed]. Hosting your own activity is marked Planned.
 
 ### Feature 7 — My Connection Journey
 A private monthly report ("December, a little closer.") with illustrative numbers (8 challenges, 3 campus activities, 4 reconnections, 2 circle sessions) and an illustrative 4-week chart. A "This visit" section lists the challenges and circles from the current session.
@@ -207,7 +209,7 @@ A five-step spotlight tour led by Tetherling. The screen is dimmed except for th
 | 1 | Hi, I'm Tetherling! | The greeting row | happy |
 | 2 | Your Human Connection Score | The score card (Today) or the score panel (Profile) | curious |
 | 3 | Reconnection Challenges | The suggested challenge (Today) or the first suggested activity (Profile) | excited |
-| 4 | Connect and Tether Circles | **Connect** in the navigation | wink |
+| 4 | Connect and tether Circles | **Connect** in the navigation | wink |
 | 5 | Explore, Support and You | **Explore** and **Support** in the navigation | happy |
 
 **When it runs**
@@ -256,9 +258,11 @@ Challenges, goals and interests **never** change the score. A "How is this calcu
 |---|---|---|
 | 1 | Score | Score ring labelled "Connection check", with "An untested self-reflection, not a diagnosis." and the "How is this calculated?" link |
 | 2 | Change | For example "+12 since last week", compared with a **sample previous score of 63**, tagged "Sample data" |
-| 3 | Motivational line | One of four messages, with an English / Bisaya toggle (below) |
+| 3 | Motivational line | One of four messages, with an English / Bisaya toggle (below). Sections 2 and 3 share one box, with the motivational line under the change figure. |
 | 4 | Insight | "Strongest: … Room to grow: …", or "Your four answers are even." |
 | 5 | One thing to try | One sample action, with **I'll try it** and **Show another** |
+| + | Your own view | "Does this number feel true to you?" (about right / higher than I feel / lower than I feel / not sure) and an optional "In your own words" box. Neither is scored, analysed or shared, and the answer only applies to the score it was given for. |
+| + | Good to remember | "Feeling disconnected, having misunderstandings and even conflicts are a normal part of relationships… A lower number is not a bad result." |
 
 The support contacts line and link appear below these. A **Demo** switch (Up, Same, Down, First check-in) lets testers see every message. A **Try with sample answers** button fills in 4, 5, 3, 4 for demonstrations.
 
@@ -326,7 +330,7 @@ A white, black and light-blue look, following the manager's reference design.
 | Light blue | `#7cc4ff` | Accents, illustrations |
 | Blue | `#2f8cf0` | Score ring, bars, chart, link hover |
 | Tint | `#e8f2ff` | Tags, notes, info boxes |
-| Logo purple | `#5b46f6` | The "tether." wordmark in the sidebar, the app header and the logo lockup, and the "Take the tour" button |
+| Logo purple | `#5b46f6` | The "tether" wordmark in the sidebar, the app header and the logo lockup, and the "Take the tour" button |
 
 **Fonts:** Plus Jakarta Sans for headings, DM Sans for body text.
 
@@ -335,7 +339,7 @@ A white, black and light-blue look, following the manager's reference design.
 - Tabs styled like a segmented switch, with the active tab in black
 - A "Need help now?" pill with a small red dot, like a notification bell
 - Tetherling, a friendly cloud-shaped mascot, on the Welcome screen and in the dashboard tour
-- The "tether." logo in purple, while the rest of the app stays white, black and light blue
+- The "tether" logo in purple, while the rest of the app stays white, black and light blue
 - Code-drawn illustrations for each challenge (no photos, faceless people)
 
 ### Motion
@@ -346,6 +350,19 @@ A white, black and light-blue look, following the manager's reference design.
 - Tetherling floats gently and pops softly when its expression changes
 - Mouse-wheel and keyboard scrolling glide smoothly (using the small open-source library Lenis). Phones and trackpads keep their own natural scrolling, and each new page starts at the top.
 - All motion turns off when the device's "reduce motion" setting is on
+
+### Logo (final)
+
+| Part | Details |
+|---|---|
+| Mark | Two overlapping circles, like two people tethered together, with three dots: one in each circle and one where they meet |
+| Wordmark | **tether** in lowercase, with no dot, in Plus Jakarta Sans extra bold |
+| Colour | Logo purple `#5b46f6` |
+| Naming rule | The name is always written **tether**, in lowercase and with no dot, in the logo, in sentences and in feature names: "tether helps you reflect…", "tether Circles", "tether Match", "tether Campus", "tether-hosted experiences". |
+| Where it appears | Sidebar, app header, the scrolling band on the Welcome screen, the browser tab and the page title |
+| Files | `components/TetherLogo.tsx` (the mark, the wordmark and the full lockup with tagline, defined once and reused), `app/icon.svg` (browser-tab icon) and `public/logo/tether-mark.svg` (the mark on its own) |
+
+The tagline, used with the full lockup and in the scrolling band, is **The Human Reconnection Platform**.
 
 ### Responsive behaviour
 - **Phone:** single column with a bottom navigation bar
@@ -361,6 +378,73 @@ A white, black and light-blue look, following the manager's reference design.
 ---
 
 ## 10. Ethics and safety
+
+### A welcoming space for everyone
+The brief asks that everyone feels safe, welcome and free to express themselves in a digital app. The prototype does this through its branding, wording and design, and it does not claim any moderation that doesn't exist yet.
+
+- **Welcome line.** The consent screen opens with "You are welcome here exactly as you are. Share only what feels right, and skip anything you like."
+- **Choice everywhere.** Challenges, goals, interests and the feature guide can be skipped. Match is opt-in and Circles are marked "I'm interested", never "join now". Nobody is told if you pass on a match.
+- **No real names, photos or personal details.** A nickname and a year level are all that is asked for.
+- **Gentle tone.** Friendly mascot, plain language, soft colours, and no red warnings, streaks, rankings or good/bad labels.
+- **Circle promise (draft).** Everyone belongs, listen kindly without judging, and nobody has to share.
+- **Help is never hidden.** "Need help now?" is on every screen.
+
+**Still needed before launch:** real community guidelines, a way to report concerns, trained facilitators for the circles, and moderation of anything students write to each other. The prototype has none of these because it has no messaging.
+
+### Self-awareness, not score optimization
+
+*This section answers questions raised in review about the Human Connection Score (HCS).*
+
+**The principle.** The HCS is a mirror for self-awareness and personal growth. It is not a goal to optimize. A higher number is not a measure of success, and a lower number is not a failure.
+
+**Question 1: How can the HCS reflect a person's real situation rather than their ability to give desirable answers?**
+
+The HCS is self-reported, so it can never be fully protected from people answering the way they think they should. What the design does about it:
+
+- **Remove the reasons to inflate.** The score is private. It is never shared, ranked, compared, rewarded or seen by the university, and it unlocks nothing. With nothing to gain, there is little reason to exaggerate. The screens say this plainly.
+- **Let the student be the judge.** After the score, the student is asked "Does this number feel true to you?" (about right, higher than I feel, lower than I feel, not sure). Their own sense is treated as more important than the number.
+- **Keep the score honest about itself.** It is labelled "An untested self-reflection, not a diagnosis", described as a snapshot, and the "How is this calculated?" page lists what can move it (a hard week, exams, a new campus, wanting to look a certain way).
+- **Show change in context.** Over time, compare a person with their own earlier check-ins, never with other people.
+
+*Planned for the final version, with the research team:*
+- Replace the four draft questions with established measures, with permission and psychometric validation (examples: the UCLA Loneliness Scale, the Multidimensional Scale of Perceived Social Support, the Lubben Social Network Scale, the De Jong Gierveld Loneliness Scale).
+- Include some reverse-worded items (for example "I often feel left out"), which makes it harder to answer on autopilot or to pick only the "good" end of every scale.
+- Test for socially desirable responding (for example with a short social desirability scale) during validation, not in the live app.
+
+**Would reflective, essay-type questions be more meaningful? How would they be evaluated objectively?**
+
+They are more meaningful, but they should **not be evaluated by the system**. Scoring free text objectively is not realistic here:
+- Reading words as a number needs either AI or text analysis (which the brief rules out, and which misreads Bisaya, Taglish, humour and understatement), or human raters (slow, subjective and a serious privacy risk for personal writing).
+- A score drawn from someone's private words would also add pressure to write "correctly".
+
+So the prototype keeps the two kinds of answer separate:
+- **Ratings** give a simple number that can be tracked over time.
+- **Reflection** is an optional box, "In your own words", on the result screen. It is for the student's own self-awareness. It is never scored, analysed or shared, and it stays in the browser tab.
+
+*If reflections are ever used for research,* that should be a separate, consented study using standard qualitative methods: trained coders working from a written coding guide, two people coding the same sample, and a check of how often they agree (for example Cohen's kappa), with the words anonymised.
+
+**Question 2: Why encourage a high HCS, and how can the app tell unhealthy disconnection from normal challenges without making a low score feel bad?**
+
+The app should not encourage a high score, and the prototype is built not to:
+- There is **no target score**. The result screen says "A snapshot of how you feel right now, not a grade. There is no target score."
+- **No rankings, streaks, badges or rewards** are attached to the score, and nothing unlocks at a certain number.
+- The one suggested action is gentle and optional ("One thing to try"), and never claims it will raise the score.
+- The result screen says: "Feeling disconnected, having misunderstandings and even conflicts are a normal part of relationships, and they can help us learn and grow. A lower number is not a bad result."
+- The score does not decide what the student does next. Their own goals do.
+
+**On telling normal challenges from unhealthy disconnection:** a four-question self-rating **cannot** do this, and it should not pretend to. One low number can mean a rough week, exams or a new campus. The HCS is not a screening or diagnostic tool, and the brief rules out risk detection. What the app does instead:
+- It **normalizes** the experience, so a low number never reads as a verdict.
+- It **never labels** a number as good or bad.
+- It keeps **support contacts one tap away** on every screen, so anyone who feels it is more than a rough patch can reach a person without being judged by an app.
+- It lets the student **say it in their own words**.
+
+*For the final version, with guidance counsellors and psychologists:* decide whether a short, clearly non-diagnostic self-reflection about how long this has lasted and how much it affects daily life would help students decide whether to reach out. That needs professional input and ethical review before it is built.
+
+**Decisions for the team**
+- The leader's brief set some wording that can still read as "keep improving". Review whether to soften: the "Misaka og 12 puntos… Padayon!" and "Keep going!" lines for an increase, the insight label "Room to grow", and the "+12 since last week" headline. Suggested alternatives: describe a change without praise or alarm (for example "Your number is 12 higher than last week"), and rename "Room to grow" to "Something to notice".
+- Consider showing the score as a gentle band or range (for example "mostly connected", "mixed", "feeling distant") next to or instead of an exact number, so small changes aren't over-read.
+
+### Principles
 
 - **Private by default.** The score and journey are only shown to the student, never ranked or compared, and never shared with the university.
 - **Not clinical.** The score is labelled an untested self-reflection, not a diagnosis. Draft questions are marked as needing validation with established measures, permissions and psychometric testing.
@@ -390,12 +474,16 @@ These need real information before the prototype is shown as final.
 | Challenge steps and messages (except The Overdue Hello) | Challenge pages | Drafts to review |
 | 12 result actions and suggestion tags | `lib/result.ts`, `lib/suggest.ts` | Drafts to review |
 | English translations of the Bisaya messages | You → Score | To review |
-| Dashboard tour wording (5 steps) | Tour | Team to review. Step 4 says "Tether Circles and peer matching", while the rest of the app says "TETHER Circles" and "TETHER Match". |
+| "Does this feel true to you?" options, "In your own words" prompt, "Good to remember" and "What this number can and can't tell you" wording | You → Score, How is this calculated? | New wording to review |
+| Dashboard tour wording (5 steps) | Tour | Team to review. Step 4 says "tether Circles and peer matching", while the rest of the app says "tether Circles" and "tether Match". |
+| Circle promise (3 house rules) | Connect → Circles | Draft to review |
+| Consent welcome line | Consent | Wording to review |
 
 ---
 
 ## 12. Limitations
 
+- **Self-report only.** The score depends on what the student chooses to answer. The design lowers the pressure to answer "well" (private, no rewards, "does this feel true?" check), but it can't remove it. Real validation is needed (see [section 10](#self-awareness-not-score-optimization)).
 - **Tab-only memory.** Answers survive a reload but are cleared when the browser tab closes. Nothing carries over to another tab or device.
 - **The tour marker lasts longer.** The "tour finished" marker lives in the browser's local storage, so it stays after the tab closes. A tester who has already finished the tour on a computer won't see it start by itself again on that browser, but can replay it with **Take the tour**, or clear the site's data to reset it.
 - **No real comparison over time.** "Last week" is always sample data.
@@ -411,7 +499,7 @@ Built in an AI-assisted session in the Kiro IDE, working through the team's brie
 
 ### Before the first feature commit
 - Copied a reference mobile layout (welcome, reflections, mood check-in) into a responsive Next.js app
-- Rebuilt it as the TETHER prototype: an 8-screen flow following the first brief, then the seven features from the leader's brief
+- Rebuilt it as the tether prototype: an 8-screen flow following the first brief, then the seven features from the leader's brief
 
 ### Commit timeline
 
@@ -431,7 +519,7 @@ Built in an AI-assisted session in the Kiro IDE, working through the team's brie
 | `f3da531` | 2026-12-23 | More background stars (later removed) |
 | `3441329` | 2026-12-26 | Five-destination navigation (Today, Explore, Connect, Support, You) |
 | `f958b56` | 2026-12-26 | Feature wording aligned with the product spec |
-| `36993b0` | 2026-12-26 | App renamed to "tether." |
+| `36993b0` | 2026-12-26 | App renamed to "tether" (the dot was removed later) |
 | `b9b36f6` | 2026-12-26 | White, black and light-blue theme; stars removed (on branch `white-theme`) |
 | `d3ad8cd` | 2026-12-26 | 8-step onboarding flow with score and profile |
 | `ecb3a9b` | 2026-12-26 | Upcoming activities calendar on the homepage |
@@ -455,7 +543,7 @@ Built in an AI-assisted session in the Kiro IDE, working through the team's brie
 - **Smooth scrolling:** gliding mouse-wheel and keyboard scrolling with Lenis, and a solid-colour header and bars (the see-through blur caused stutter)
 - **Answers survive a reload:** the nickname and other answers were lost on a full page reload, so Profile showed a blank name. They now live in the tab's session storage.
 - **"What makes connecting hard?":** Continue needs at least one choice, otherwise use Skip
-- **Tetherling and the dashboard tour (Juliah):** the new mascot, the five-step spotlight tour, the **Take the tour** button and the purple "tether." logo colour. The earlier code-drawn waving mascot (`Mascot.tsx`) was removed.
+- **Tetherling and the dashboard tour (Juliah):** the new mascot, the five-step spotlight tour, the **Take the tour** button and the purple "tether" logo colour. The earlier code-drawn waving mascot (`Mascot.tsx`) was removed.
 
 ### Key decisions
 
@@ -470,7 +558,7 @@ Built in an AI-assisted session in the Kiro IDE, working through the team's brie
 | Smooth scrolling with Lenis | Plain CSS can't soften a Windows mouse wheel, which moves in fixed steps. |
 | Tetherling uses supplied artwork | It replaced the earlier code-drawn mascot with the team's own mascot art. |
 | Tour only on the dashboard | It never appears on the public Welcome page, and it starts right after a new profile is created. |
-| Purple logo only | The brand purple applies to the "tether." logo. The rest of the app keeps the manager's white, black and light-blue theme. |
+| Purple logo only | The brand purple applies to the "tether" logo. The rest of the app keeps the manager's white, black and light-blue theme. |
 
 ---
 
@@ -491,6 +579,7 @@ app/
     how-it-works/          How the score is calculated
   globals.css              All styles (theme, layout, components, motion)
   template.tsx             Page fade-in on navigation
+  icon.svg                 Browser-tab icon (the logo mark)
 components/
   screens/                 Score, Profile, Journey, Settings, Challenges, Campus, Circles, Match, PeerSupport
   AppState.tsx             App state, kept in the browser tab's session storage
@@ -502,6 +591,7 @@ components/
   ReplayTourButton.tsx     "Take the tour" button in the app header
 public/
   mascot/                  Tetherling artwork: neutral, happy, wink, curious, excited (.webp and original .svg)
+  logo/                    tether-mark.svg (the logo mark on its own)
 lib/
   data.ts                  Content: questions, options, challenges, circles, contacts, sample events
   result.ts                Score result rules (change, messages, insight, action)
@@ -520,6 +610,7 @@ docs/
 | Result messages, Bisaya text, insight names, result actions | `lib/result.ts` |
 | Suggestion tags and points | `lib/suggest.ts` |
 | Colours and spacing | `:root` at the top of `app/globals.css` |
+| The logo (mark, wordmark, tagline) | `components/TetherLogo.tsx`. The tab icon is `app/icon.svg`. |
 | Sidebar items and subtitles | `components/Nav.tsx` |
 | Tour steps, wording and what each step highlights | `STEPS` in `components/DashboardTour.tsx` |
 | Mascot artwork | `public/mascot/` |
@@ -537,4 +628,4 @@ docs/
 - Expand Bisaya to the whole app
 - Extend challenge recommendations to use comfort level, goals, past activities and feedback
 - Test with students for usability and accessibility
-- Review the tour wording (for example, align "Tether Circles and peer matching" with the feature names)
+- Review the tour wording (for example, align "tether Circles and peer matching" with the feature names)
