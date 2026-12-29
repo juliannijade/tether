@@ -11,7 +11,7 @@ A clickable, frontend-only prototype that helps university students in Cebu refl
 | Audience | University students in Cebu, 18 or older |
 | Languages | English, with a Bisaya option for the score result message |
 | Contributors (commit authors) | Metach1 (features, flow, theme, documentation) and Juliah (logo and mascot, Tetherling mascot, dashboard tour) |
-| Last updated | December 26, 2026 |
+| Last updated | December 29, 2026 |
 
 ---
 
@@ -32,6 +32,8 @@ A clickable, frontend-only prototype that helps university students in Cebu refl
 13. [Development history](#13-development-history)
 14. [Technical reference](#14-technical-reference)
 15. [Future work](#15-future-work)
+16. [Data privacy, security and safeguards (plan)](#16-data-privacy-security-and-safeguards-plan)
+17. [Six-month roadmap](#17-six-month-roadmap)
 
 ---
 
@@ -646,3 +648,117 @@ docs/
 - Extend challenge recommendations to use comfort level, goals, past activities and feedback
 - Test with students for usability and accessibility
 - Review the tour wording (for example, align "tether Circles and peer matching" with the feature names)
+
+The privacy and safety plan for a real version is in [section 16](#16-data-privacy-security-and-safeguards-plan), and which of these items can realistically be done in the first six months is in [section 17](#17-six-month-roadmap).
+
+---
+
+## 16. Data privacy, security and safeguards (plan)
+
+*This section answers a review question: **how will data privacy, security and user safeguards be implemented?** It is the plan for a real version. It does not describe what the prototype does today.*
+
+**The principle:** collect the least, protect what is kept, give students control, and keep humans responsible for safety.
+
+### What the prototype does today, and what the plan changes
+
+| Topic | The prototype today | The real version (plan) |
+|---|---|---|
+| Accounts | None | Pseudonymous accounts |
+| Where answers live | Only in the browser tab (session storage). The browser clears them when the tab closes. | Stored securely on a server against a random ID, so check-ins can be compared week to week |
+| Personal details | Nickname and year level only | The same, plus an email used only to log in and stored apart from answers |
+| Sent to a server | No | Yes, over HTTPS, with the controls below |
+| Browser local storage | Only a "tour finished" marker, with no personal information | The same marker, and nothing else |
+| Free-text notes ("In your own words") | Stay in the browser tab | Encrypted and visible only to the student |
+| University access | None | Anonymous, combined reports only |
+| Support contacts | Placeholders marked **[to be confirmed]** | Verified and always visible |
+
+### The plan
+
+| Area | What we will do |
+|---|---|
+| **Law and ethics** | Treat check-ins and notes as sensitive personal information. Follow the Data Privacy Act of 2012 (RA 10173) and the rules of the National Privacy Commission. Involve the university's Data Protection Officer, carry out a Privacy Impact Assessment, and get ethics review before any real student uses the app. Confirm current requirements, such as breach notification timelines, with the Data Protection Officer. |
+| **Collect less** | A nickname and a year level only. No real name, photo, phone number or location. An email is used only to log in, and it is stored apart from answers. |
+| **Consent** | Separate, optional consents for the account, for saving history and for research use. Each can be withdrawn at any time. The 18-or-older confirmation stays. The privacy notice is written in plain English and Bisaya. |
+| **Pseudonymous storage** | Answers are stored against a random ID. Staff can't link them to an email without a step that is audited and justified. |
+| **Security basics** | HTTPS everywhere and encryption of stored data. Passwordless login (a one-time code sent by email) or university sign-in. Each student can only read their own rows. Staff get the least access they need, admin actions are logged, and secrets are kept out of the code. Backups, rate limiting, regular dependency updates, and a basic penetration test before the pilot. |
+| **Free-text notes** | The most sensitive item. Encrypted, visible only to the student, never read or analysed by staff, and deletable. In the pilot they could stay on the student's own device. |
+| **Control** | Export my data, delete my data, and automatic deletion of inactive accounts after a stated period. |
+| **University reporting** | Anonymous and combined only, never for groups below a minimum size, and never an individual score. Staff roles are technically blocked from reading individual rows. |
+| **No profiling** | No ads, no trackers and no selling of data. Any analytics hold no personal data. |
+| **Safeguards for people** | Verified support contacts are always visible. Circles are run by trained facilitators, with written guidelines and report and block tools. Match is double opt-in, with no photos or location and no messaging in the pilot. Peer support starts only after the service exists: selected, trained and supervised listeners, an escalation protocol, and honest limits of confidentiality. No automatic risk detection, in line with the brief. |
+| **Accountability** | A named privacy lead and a named safeguarding lead, an incident-response plan, and a yearly review. |
+
+The principles behind these choices (private by default, not clinical, no pressure, consent, help always reachable) are in [section 10](#10-ethics-and-safety). The reasoning about the score being a mirror for self-awareness and not a target is in [Self-awareness, not score optimization](#self-awareness-not-score-optimization).
+
+### Open items to confirm
+
+None of these has been decided yet.
+
+| Item | Status |
+|---|---|
+| The university's Data Protection Officer and ethics review body | **[to be confirmed]** |
+| Hosting provider and region | **[to be confirmed]** |
+| Login method (one-time email code or university sign-in) | **[to be confirmed]** |
+| How long inactive accounts are kept before deletion | **[to be confirmed]** |
+| Minimum group size for combined reports | **[to be confirmed]** |
+| The named privacy lead and safeguarding lead | **[to be confirmed]** |
+| The counselling or guidance partner for support contacts and safety back-up | **[to be confirmed]** |
+
+---
+
+## 17. Six-month roadmap
+
+*This section answers a review question: **what can realistically be developed within six months?** It is a plan, and it will change if the assumptions below change.*
+
+### Assumptions
+
+- A team of **2 to 3 people, working part-time**.
+- About **one academic semester**, plus a small pilot.
+- A **Philippine university** setting, with students aged **18 or older**.
+- Partners are **not yet confirmed**: the counselling or guidance office, campus organisations and circle facilitators. Anything that depends on them is marked as a dependency below.
+
+### Month by month
+
+| Month | Focus | What we will do |
+|---|---|---|
+| **1** | Foundations | Ask for permission to use a validated scale (start in week 1, as permissions can take time). Start the privacy and ethics paperwork. Verify the support contacts. Interview and test with 8 to 10 students. Choose hosting and login. Write a threat model. Have the Bisaya wording reviewed. |
+| **2** | Core build | Accounts, saved check-ins, and a real week-to-week trend that replaces the sample previous score of 63. Privacy settings, and export and delete. |
+| **3** | Core build, part 2 | Saved challenges and reflections. A Journey built from real data. A verified support directory. A simple staff editor for content. An accessibility pass. |
+| **4** | Community, carefully | Campus events entered by staff or partner organisations. Circles as facilitated, sign-up-only sessions with no chat. A report form. Facilitator training. |
+| **5** | Pilot | 30 to 60 students, after ethics approval. Measure usability, completion, how safe students feel and how reliable the score is. Weekly counsellor check-ins if the partnership is confirmed. A penetration test, and fixes. |
+| **6** | Evaluate | A pilot report. A privacy and security review. A plan for the next phase. |
+
+### What fits in six months
+
+| Verdict | Items |
+|---|---|
+| **Realistic** | Accounts. Saved check-ins and trends. Challenges and reflections. Journey. Curated Campus. Facilitated Circles. A Bisaya interface. Verified Support. Privacy controls. |
+| **Stretch** | tether Match suggestions with no messaging, and only after a safety review. |
+| **Not in six months** | Supervised peer support (recruit and design only). Full psychometric validation (instead, use an existing validated scale and test its reliability in the pilot). Student-hosted events. Messaging. AI. |
+
+**Why those are left out:** peer support needs selected, trained and supervised listeners and an escalation protocol, which is a service and not only software. Validating a new score takes longer than a semester, and using a validated scale is the safer route. Messaging and student-hosted events need moderation that a small part-time team can't provide safely yet.
+
+### Risks and dependencies
+
+| Risk | Why it matters | What we will do about it |
+|---|---|---|
+| Permission to use a validated scale | Without it the score stays an untested draft | Ask in week 1, shortlist 2 or 3 scales, and keep the current score clearly labelled as untested if permission isn't granted in time |
+| Ethics approval takes longer than planned | The pilot can't start without it | Submit by the end of month 1, prepare the consent materials early, and keep the pilot date flexible |
+| Counselling partnership **(to be confirmed)** | Support contacts and safety back-up depend on it | Approach the office early. If there is no partner by the end of month 1, pilot without Circles and Match and show only publicly listed, verified contacts. |
+| Facilitator capacity | Circles can't run safely without trained facilitators | Start with two or three circles, and train facilitators before sign-ups open |
+| Part-time availability | The team could fall behind | Cut scope in this order: Circles, then Campus, then extra challenges |
+| Support contacts go out of date | A wrong number is a safety problem | Verify each contact with the service, record the date checked, and check again before the pilot |
+| A small team handling sensitive data | Mistakes are easier to make | Use a managed backend with built-in login and per-user access rules instead of building them from scratch, and run a penetration test |
+
+**Never cut:** the privacy controls, the verified support contacts and the ethics approval.
+
+### How we will know it worked
+
+- Most pilot students finish the check-in and come back for a second one
+- Students report that the app feels safe and welcoming
+- Usability feedback from the pilot shows no major problems
+- The score is reasonably reliable across the pilot, using the checks that suit the scale chosen
+- No privacy incidents, and every report or concern is followed up
+- The team has a clear, evidence-based plan for what comes next
+
+See also [section 11](#11-placeholders-to-confirm) for what is still a placeholder, [section 12](#12-limitations) for the prototype's limits, and [section 15](#15-future-work) for the longer-term list.

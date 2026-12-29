@@ -14,4 +14,4 @@ Then open http://localhost:3000.
 
 ## Documentation
 
-See [docs/PROTOTYPE_DOCUMENTATION.md](docs/PROTOTYPE_DOCUMENTATION.md) for the full prototype documentation: scope, user flow, features, score formula, suggestion rules, design, ethics, placeholders, limitations and development history.
+See [docs/PROTOTYPE_DOCUMENTATION.md](docs/PROTOTYPE_DOCUMENTATION.md) for the full prototype documentation: scope, user flow, features, score formula, suggestion rules, design, ethics, placeholders, limitations and development history. It also includes the data privacy and safeguards plan and the six-month roadmap.
