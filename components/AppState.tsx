@@ -1,10 +1,35 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { MATCH_OTHER_MAX, matchActivities, MATCH_OTHER_ID, matchQuestions } from "@/lib/data";
+import { emptyMatchPrefs, type MatchPrefs } from "@/lib/match";
 
 // Answers are kept in this browser tab's sessionStorage, so they survive a page reload.
 // Nothing is sent to a server. The browser clears it automatically when the tab is closed.
-export type MatchStatus = "off" | "on" | "requested" | "mutual" | "passed";
+
+/** tether Match on or off. Turning it off keeps the student's choices, so turning it on again is one tap. */
+export type MatchStatus = "off" | "on";
+/** The student's answer to one suggestion. "mutual" is reached with the demo button. */
+export type MatchReply = "requested" | "mutual" | "passed";
+
+const MATCH_ACTIVITY_IDS = [...matchActivities.map((a) => a.id), MATCH_OTHER_ID];
+const optionIds = (q: string) => matchQuestions.find((x) => x.id === q)?.options.map((o) => o.id) ?? [];
+
+/** Restores saved Match answers, keeping only values the app knows about. */
+function readMatchPrefs(v: unknown): MatchPrefs {
+  if (!v || typeof v !== "object") return emptyMatchPrefs;
+  const p = v as Partial<Record<keyof MatchPrefs, unknown>>;
+  const pick = (q: string, x: unknown) => (typeof x === "string" && optionIds(q).includes(x) ? x : null);
+  return {
+    agreed: p.agreed === true,
+    activities: Array.isArray(p.activities) ? p.activities.filter((a): a is string => typeof a === "string" && MATCH_ACTIVITY_IDS.includes(a)) : [],
+    other: typeof p.other === "string" ? p.other.slice(0, MATCH_OTHER_MAX) : "",
+    groupSize: pick("groupSize", p.groupSize),
+    place: pick("place", p.place),
+    times: Array.isArray(p.times) ? p.times.filter((t): t is string => typeof t === "string" && optionIds("times").includes(t)) : [],
+    chat: pick("chat", p.chat),
+  };
+}
 
 const STORAGE_KEY = "tether-session";
 
@@ -19,6 +44,8 @@ type Saved = {
   done: Record<string, string>;
   circles: string[];
   match: MatchStatus;
+  matchPrefs: MatchPrefs;
+  matchReplies: Record<string, MatchReply>;
   note: string;
   scoreFeeling: ScoreFeeling | null;
 };
@@ -57,6 +84,12 @@ type State = {
   toggleCircle: (id: string) => void;
   match: MatchStatus;
   setMatch: (v: MatchStatus) => void;
+  /** What the student wants to do with someone, their consent and their getting-to-know-you answers. */
+  matchPrefs: MatchPrefs;
+  setMatchPrefs: (v: MatchPrefs) => void;
+  /** Answers to individual suggestions, keyed by suggestion id. */
+  matchReplies: Record<string, MatchReply>;
+  setMatchReply: (id: string, v: MatchReply | null) => void;
 
   // Reflection on the score, for the student's own self-awareness. Never scored or analysed.
   note: string;
@@ -81,6 +114,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [done, setDone] = useState<Record<string, string>>({});
   const [circles, setCircles] = useState<string[]>([]);
   const [match, setMatch] = useState<MatchStatus>("off");
+  const [matchPrefs, setMatchPrefs] = useState<MatchPrefs>(emptyMatchPrefs);
+  const [matchReplies, setMatchReplies] = useState<Record<string, MatchReply>>({});
   const [note, setNote] = useState("");
   const [scoreFeeling, setScoreFeeling] = useState<ScoreFeeling | null>(null);
 
@@ -101,7 +136,14 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         if (Array.isArray(s.goals)) setGoals(s.goals.slice(0, 2));
         if (s.done && typeof s.done === "object") setDone(s.done);
         if (Array.isArray(s.circles)) setCircles(s.circles);
-        if (typeof s.match === "string") setMatch(s.match);
+        // Older saves used "requested", "mutual" and "passed" here; those start over as "off".
+        if (s.match === "on") setMatch("on");
+        setMatchPrefs(readMatchPrefs(s.matchPrefs));
+        if (s.matchReplies && typeof s.matchReplies === "object") {
+          const ok: Record<string, MatchReply> = {};
+          for (const [k, v] of Object.entries(s.matchReplies)) if (v === "requested" || v === "mutual" || v === "passed") ok[k] = v;
+          setMatchReplies(ok);
+        }
         if (typeof s.note === "string") setNote(s.note.slice(0, 1000));
         if (s.scoreFeeling && typeof s.scoreFeeling.score === "number") setScoreFeeling(s.scoreFeeling);
       }
@@ -114,13 +156,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   // Keep this tab's copy up to date. Waits until restore has run, so it never overwrites saved answers with blanks.
   useEffect(() => {
     if (!restored) return;
-    const saved: Saved = { adult, nickname, yearLevel, interests, answers, struggles, goals, done, circles, match, note, scoreFeeling };
+    const saved: Saved = { adult, nickname, yearLevel, interests, answers, struggles, goals, done, circles, match, matchPrefs, matchReplies, note, scoreFeeling };
     try {
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
     } catch {
       // Storage full or blocked: the app still works for this page view.
     }
-  }, [restored, adult, nickname, yearLevel, interests, answers, struggles, goals, done, circles, match, note, scoreFeeling]);
+  }, [restored, adult, nickname, yearLevel, interests, answers, struggles, goals, done, circles, match, matchPrefs, matchReplies, note, scoreFeeling]);
 
   const value: State = {
     adult,
@@ -145,6 +187,16 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     toggleCircle: (id) => setCircles((c) => toggle(c, id)),
     match,
     setMatch,
+    matchPrefs,
+    setMatchPrefs: (v) => setMatchPrefs({ ...v, other: v.other.slice(0, MATCH_OTHER_MAX) }),
+    matchReplies,
+    setMatchReply: (id, v) =>
+      setMatchReplies((r) => {
+        const next = { ...r };
+        if (v) next[id] = v;
+        else delete next[id];
+        return next;
+      }),
     note,
     setNote: (v) => setNote(v.slice(0, 1000)),
     scoreFeeling,
@@ -158,6 +210,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       setDone({});
       setCircles([]);
       setMatch("off");
+      setMatchPrefs(emptyMatchPrefs);
+      setMatchReplies({});
     },
   };
 

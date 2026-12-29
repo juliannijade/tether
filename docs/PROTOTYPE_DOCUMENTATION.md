@@ -177,7 +177,22 @@ A **circle promise** (marked Draft) sits above the circles so every group feels 
 Shown as a five-step pathway: student requests support → trained peer listener → peer support → professional referral → qualified professional supervision. It lists what peer listeners will do (be selected, trained and supervised; listen, follow up and refer) and will not do (diagnose, provide therapy, promise absolute confidentiality). The request button is disabled and marked Planned.
 
 ### Feature 5 — tether Match (opt-in)
-Off until the student turns it on. Shows one **sample profile** (Alex, UP Cebu, 3rd year; Coffee, Marketing, Fitness), "Why you might connect" and a suggested first activity. Both students must accept before messaging would open, and a demo button shows the "both accepted" state. Messaging itself is not built. Matching is described as prioritizing shared goals, interests, schedules, comfort levels and consent, not appearance or popularity.
+*Reworked by Juliah (branch `feat/tether-match-intent`).* Match starts from what the student wants to **do** with someone, not from a person's profile. It is off until the student sets it up:
+
+1. **Before you start (consent).** Explains what other students will see (nickname, year level, chosen activities and getting-to-know-you answers; no photos, real names or contact details), that only students who chose the same activity are suggested, that nothing else is shared until both say yes, and that Match can be turned off anytime. **Continue** stays disabled until "I understand and agree" is ticked.
+2. **What would you like to do with someone?** Choose one or more: a study companion, a friend to go with to UP Paskuhan, a friend who might be interested in UP Walkout, or **Something else** (typed, up to 60 characters).
+3. **Getting to know you.** Optional tap-to-choose questions: one-on-one or a small group, on campus or online, free times (several allowed) and how chatty. Tapping a chosen answer again clears it.
+4. **Review.** A preview of exactly what other students will see, then **Turn on tether Match**.
+
+**Suggestions** are grouped by activity, up to 3 per activity, best fit first. Each card leads with the activity, then a plan line (for example "Weekday afternoons · On campus · Small group"), then "with [nickname] · [year]", then **Why this fits**. Students answer each card with **I'd like to join** or **Not this one**. "I'd like to join" shows a waiting message until a demo button makes the other student say yes; "Not this one" says the other student isn't told, with Undo. Planning the meetup itself is not built.
+
+**Matching rules (`lib/match.ts`, simple rules, no AI):**
+- A student is only suggested for an activity they also chose. For **Something else**, both typed activities must share a meaningful word (for example "badminton"). Filler, time and place words like "a", "with", "weekends" and "campus" don't count, and simple plurals match ("games" and "game"). Different words for the same thing, like "hoops" and "basketball", won't match.
+- For study and typed activities, campus-only and online-only students are never paired; "Either is fine" fits both. Shared free times, the same place, the same group size and the same chattiness add to the fit and appear as reasons.
+- UP Paskuhan and UP Walkout are events at UP Cebu on a set date, so place and free times aren't used for them.
+- Reasons only ever mention the shared activity and the students' own answers, never looks or popularity.
+
+**Other details:** all 8 suggested students are sample profiles, marked **Sample**, and no images are used. Choices and answers are kept in the tab's session storage like the rest of the app. **Change what I'm looking for** reopens the steps with the current choices filled in (Cancel keeps the old ones). **Turn off tether Match** keeps the choices, so it can be turned on again in one tap, here or with the switch in **You → Settings**. Settings shows a **Set up tether Match** link instead of the switch until Match is set up. **Clear this visit** resets Match completely.
 
 ### Feature 6 — tether Campus
 Filters for organization events, wellness activities, study sessions, volunteer opportunities and tether-hosted experiences. Every listing is a "Sample activity" with name, host, date and place marked [to be confirmed]. Hosting your own activity is marked Planned.
@@ -466,7 +481,8 @@ These need real information before the prototype is shown as final.
 | Campus listings (name, host, date, place) | Explore → Campus | **[to be confirmed]** |
 | Circle session times | Connect → Circles | **[to be confirmed]** |
 | Upcoming activities (3) | Today | Sample events |
-| Match profile (Alex) | Connect → Match | Sample profile |
+| Match students (8: Mika, Jun, Ria, Kai, Bea, Nico, Sam, Lea) and their answers | Connect → Match | Sample profiles |
+| Match activity options, consent wording and getting-to-know-you questions | Connect → Match | New wording to review |
 | Previous score (63) | You → Score | Sample data |
 | Journey report numbers and chart | You → Journey | Illustrative |
 | The 4 belonging questions | Onboarding, Score | Untested drafts |
@@ -596,6 +612,7 @@ lib/
   data.ts                  Content: questions, options, challenges, circles, contacts, sample events
   result.ts                Score result rules (change, messages, insight, action)
   suggest.ts               Profile suggestion rules
+  match.ts                 tether Match rules (who is suggested for which activity, and why)
 docs/
   PROTOTYPE_DOCUMENTATION.md   This file
 ```

@@ -544,3 +544,22 @@ a:is(.tile, .card):is(:hover, :focus-visible) :is(strong, .h3) { color: var(--ac
 
 /* The motivational line sits under the change figure in the same box, separated by a thin line. */
 .result-sub { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; align-items: center; }
+
+/* ---------- tether Match ---------- */
+.option-text { display: grid; gap: 2px; }
+.match-setup .step { margin-top: -6px; }
+.match-setup .actions { margin-top: 6px; }
+.match-setup > .btn-link { justify-self: center; }
+.match-question { display: grid; gap: 10px; }
+.match-question .small { font-weight: 500; }
+.match-who { display: flex; align-items: center; gap: 10px; }
+.avatar.sm { width: 36px; height: 36px; font-size: 1rem; }
+/* The student's own card on the review step: dashed, so it reads as a preview, not a real suggestion. */
+.match-preview { display: grid; gap: 14px; padding: 18px; border-radius: 20px; border: 2px dashed #dbe0e8; background: #fff; }
+.match-answers { display: grid; gap: 4px; }
+.match-group { display: grid; gap: 14px; }
+.match-card .bullets { padding-left: 18px; gap: 4px; }
+/* Answer buttons sit at the bottom of each card, so cards in a row line up. */
+.match-reply { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.match-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.match-reply .btn-primary, .match-reply .btn-secondary { padding: 11px 12px; font-size: 0.9rem; }

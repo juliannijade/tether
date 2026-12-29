@@ -3,12 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useAppState } from "@/components/AppState";
+import { matchIsReady } from "@/lib/match";
 
 // Settings: only things this prototype can actually do.
 export default function Settings() {
-  const { nickname, setNickname, match, setMatch, clearVisit } = useAppState();
+  const { nickname, setNickname, match, setMatch, matchPrefs, clearVisit } = useAppState();
   const [cleared, setCleared] = useState(false);
-  const matchOn = match !== "off";
+  // The switch only appears once Match is set up (consent given and an activity chosen).
+  const matchReady = matchIsReady(matchPrefs);
+  const matchOn = matchReady && match === "on";
 
   return (
     <div className="page">
@@ -31,21 +34,29 @@ export default function Settings() {
       </section>
 
       <section className="panel">
-        <div className="setting-row">
-          <div>
-            <strong className="h3">tether Match</strong>
-            <p className="small">Opt-in. Turn it off anytime and no suggestions are shown.</p>
+        {matchReady ? (
+          <div className="setting-row">
+            <div>
+              <strong className="h3">tether Match</strong>
+              <p className="small">Opt-in. Turn it off anytime and no suggestions are shown. Your choices are kept for this visit.</p>
+            </div>
+            <button
+              role="switch"
+              aria-checked={matchOn}
+              aria-label="tether Match"
+              className={`switch${matchOn ? " is-on" : ""}`}
+              onClick={() => setMatch(matchOn ? "off" : "on")}
+            >
+              <span />
+            </button>
           </div>
-          <button
-            role="switch"
-            aria-checked={matchOn}
-            aria-label="tether Match"
-            className={`switch${matchOn ? " is-on" : ""}`}
-            onClick={() => setMatch(matchOn ? "off" : "on")}
-          >
-            <span />
-          </button>
-        </div>
+        ) : (
+          <>
+            <strong className="h3">tether Match</strong>
+            <p className="small">Off. To turn it on, first choose what you&apos;d like to do with someone.</p>
+            <Link href="/connect?tab=match" className="btn-secondary">Set up tether Match</Link>
+          </>
+        )}
       </section>
 
       <section className="panel">
