@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import { AppStateProvider } from "@/components/AppState";
 import SmoothScroll from "@/components/SmoothScroll";
-import { SoundProvider } from "@/components/SoundProvider";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -26,9 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${heading.variable}`}>
       <body>
         <SmoothScroll />
-        <SoundProvider>
-          <AppStateProvider>{children}</AppStateProvider>
-        </SoundProvider>
+        <AppStateProvider>{children}</AppStateProvider>
       </body>
     </html>
   );

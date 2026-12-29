@@ -55,9 +55,3 @@ export const ChatIcon = () => (
 export const CopyIcon = () => (
   <svg {...base} width={18} height={18}><rect x="8.500" y="8.500" width="11" height="11" rx="2.500" /><path d="M15.500 8.500V6.500a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" /></svg>
 );
-export const VolumeIcon = () => (
-  <svg {...base} width={20} height={20}><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500H4Z" /><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" /></svg>
-);
-export const VolumeOffIcon = () => (
-  <svg {...base} width={20} height={20}><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500H4Z" /><path d="m16 9.500 5 5M21 9.500l-5 5" /></svg>
-);

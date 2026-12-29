@@ -191,17 +191,6 @@ A calendar-style card on Today, requested by the manager. Each row shows a date 
 ### Support
 Four urgent and professional contacts (emergency services, crisis hotline, university guidance and counselling office, university health service), each marked **[to be confirmed]**, then Peer Support (Planned). Reachable without onboarding.
 
-### Calm sound (optional)
-A soft, relaxing ambience that students can turn on or off, to make the app feel calm and welcoming.
-
-- **Off by default.** It only plays after the student taps a sound button. Browsers don't allow sound before a click anyway, and unexpected sound would not feel safe or welcoming.
-- **Where to turn it on:** a small round speaker button on every screen (Welcome, the onboarding screens and the app header), and a **Calm sound** switch with a **Volume** slider in **You → Settings**.
-- **What it sounds like:** a slow, soft chord that drifts gently through four chords (C → Am → F → G, about 20 seconds each), with a quiet bell note every 8 to 16 seconds, warmed by a low-pass filter and a soft reverb. It is always quiet: the loudest it can get is a low background level.
-- **Behaviour:** it fades in over about 3 seconds and out over about 1.4 seconds. It keeps playing as the student moves between screens, pauses automatically when the browser tab is hidden, and stops completely when switched off.
-- **How it is made:** generated live in the browser with the built-in Web Audio feature (`lib/ambient.ts`). There are **no audio files**, so there is nothing to license, download or host, it works offline, and it never repeats with an audible seam. The sound is original.
-- **Not saved:** the on/off choice and the volume reset when the page reloads, because browsers require a fresh tap before sound can start.
-- **If a browser can't play audio,** the sound buttons are hidden and Settings says sound isn't available.
-
 ### Tetherling and the dashboard tour
 *Added by Juliah (branch `feat/tether-branding-onboarding`, merged in `b040f8e`).*
 
@@ -359,7 +348,6 @@ A white, black and light-blue look, following the manager's reference design.
 - Buttons glow softly and lift on hover. Cards lift on hover.
 - The desktop sidebar slides open on hover
 - Tetherling floats gently and pops softly when its expression changes
-- An optional calm sound (off by default) adds a relaxing ambience
 - Mouse-wheel and keyboard scrolling glide smoothly (using the small open-source library Lenis). Phones and trackpads keep their own natural scrolling, and each new page starts at the top.
 - All motion turns off when the device's "reduce motion" setting is on
 
@@ -399,7 +387,6 @@ The brief asks that everyone feels safe, welcome and free to express themselves 
 - **No real names, photos or personal details.** A nickname and a year level are all that is asked for.
 - **Gentle tone.** Friendly mascot, plain language, soft colours, and no red warnings, streaks, rankings or good/bad labels.
 - **Circle promise (draft).** Everyone belongs, listen kindly without judging, and nobody has to share.
-- **Calm, never surprising.** The optional calm sound is off by default, quiet, and can be turned off from any screen.
 - **Help is never hidden.** "Need help now?" is on every screen.
 
 **Still needed before launch:** real community guidelines, a way to report concerns, trained facilitators for the circles, and moderation of anything students write to each other. The prototype has none of these because it has no messaging.
@@ -488,7 +475,6 @@ These need real information before the prototype is shown as final.
 | 12 result actions and suggestion tags | `lib/result.ts`, `lib/suggest.ts` | Drafts to review |
 | English translations of the Bisaya messages | You → Score | To review |
 | "Does this feel true to you?" options, "In your own words" prompt, "Good to remember" and "What this number can and can't tell you" wording | You → Score, How is this calculated? | New wording to review |
-| Calm sound (chords, bell timing, volume) | Sound buttons, Settings | Not yet tested by ear with students. Needs a listen and review. |
 | Dashboard tour wording (5 steps) | Tour | Team to review. Step 4 says "tether Circles and peer matching", while the rest of the app says "tether Circles" and "tether Match". |
 | Circle promise (3 house rules) | Connect → Circles | Draft to review |
 | Consent welcome line | Consent | Wording to review |
@@ -598,7 +584,6 @@ components/
   screens/                 Score, Profile, Journey, Settings, Challenges, Campus, Circles, Match, PeerSupport
   AppState.tsx             App state, kept in the browser tab's session storage
   Nav.tsx  Tabs.tsx  FlowTop.tsx  HelpLink.tsx  SupportNudge.tsx  PageTransition.tsx  SmoothScroll.tsx
-  SoundProvider.tsx  SoundToggle.tsx   Calm sound: on/off state, volume, and the speaker button
   ScoreRing.tsx  ChallengeArt.tsx  Marquee.tsx  TetherLogo.tsx  UpcomingActivities.tsx  Icons.tsx
   TetherlingMascot.tsx     The mascot (one image per expression), with TetherlingMascot.module.css
   InteractiveTetherling.tsx  Tap-to-change mascot on the Welcome screen
@@ -611,7 +596,6 @@ lib/
   data.ts                  Content: questions, options, challenges, circles, contacts, sample events
   result.ts                Score result rules (change, messages, insight, action)
   suggest.ts               Profile suggestion rules
-  ambient.ts               The calm sound engine (Web Audio, no audio files)
 docs/
   PROTOTYPE_DOCUMENTATION.md   This file
 ```
@@ -632,7 +616,6 @@ docs/
 | Mascot artwork | `public/mascot/` |
 | How soft the scrolling feels | `lerp` in `components/SmoothScroll.tsx` (lower is softer) |
 | Logo colour | `--logo-purple` in `app/globals.css` |
-| The calm sound (chords `CHORDS`, bell notes `BELLS`, loudest level `MAX_LEVEL`, fade times) | `lib/ambient.ts` |
 
 ---
 
@@ -646,4 +629,3 @@ docs/
 - Extend challenge recommendations to use comfort level, goals, past activities and feedback
 - Test with students for usability and accessibility
 - Review the tour wording (for example, align "tether Circles and peer matching" with the feature names)
-- Listen to the calm sound with real students and adjust it (chords, bell frequency, volume), or replace it with original or properly licensed recorded music if the team prefers
