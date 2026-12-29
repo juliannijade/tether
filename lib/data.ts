@@ -159,14 +159,84 @@ export const peerSteps = [
   { title: "Qualified professional supervision", text: "Training, safeguarding and escalation protocols" },
 ];
 
-/* ---------- Feature 5: Match (sample profile from the brief) ---------- */
-export const sampleMatch = {
-  name: "Alex",
-  detail: "UP Cebu · 3rd year",
-  interests: ["Coffee", "Marketing", "Fitness"],
-  why: "You both enjoy coffee conversations, prefer small-group interactions and are interested in finding study companions.",
-  activity: "A 20-minute coffee conversation on campus.",
+/* ---------- Feature 5: tether Match ---------- */
+// Match starts from what the student wants to DO with someone, never from a profile picture or a person.
+// "event" activities happen at a set place and date, so the place and free-time answers don't apply to them.
+export type MatchActivity = { id: string; label: string; short: string; kind: "ongoing" | "event"; hint?: string };
+
+export const matchActivities: MatchActivity[] = [
+  { id: "study", label: "A study companion", short: "Study companion", kind: "ongoing", hint: "Someone to study or review with" },
+  { id: "paskuhan", label: "A friend to go with to UP Paskuhan", short: "UP Paskuhan", kind: "event" },
+  { id: "walkout", label: "A friend who might be interested in UP Walkout", short: "UP Walkout", kind: "event" },
+];
+
+/** "Something else": the student types their own activity. Kept short so it reads well on a card. */
+export const MATCH_OTHER_ID = "other";
+export const MATCH_OTHER_MAX = 60;
+
+// Getting to know you: light, tap-to-choose questions. All optional.
+export type MatchQuestion = { id: "groupSize" | "place" | "times" | "chat"; label: string; multi: boolean; options: { id: string; label: string }[] };
+
+export const matchQuestions: MatchQuestion[] = [
+  {
+    id: "groupSize", label: "One-on-one or a small group?", multi: false,
+    options: [
+      { id: "one", label: "One-on-one" },
+      { id: "small", label: "A small group (3–5)" },
+      { id: "any", label: "No preference" },
+    ],
+  },
+  {
+    id: "place", label: "On campus or online?", multi: false,
+    options: [
+      { id: "campus", label: "On campus" },
+      { id: "online", label: "Online" },
+      { id: "any", label: "Either is fine" },
+    ],
+  },
+  {
+    id: "times", label: "When are you usually free?", multi: true,
+    options: [
+      { id: "wd-am", label: "Weekday mornings" },
+      { id: "wd-pm", label: "Weekday afternoons" },
+      { id: "wd-eve", label: "Weekday evenings" },
+      { id: "weekend", label: "Weekends" },
+    ],
+  },
+  {
+    id: "chat", label: "How chatty would you like it to be?", multi: false,
+    options: [
+      { id: "quiet", label: "Mostly quiet, just being there together" },
+      { id: "some", label: "Some chatting" },
+      { id: "lots", label: "Lots of chatting" },
+    ],
+  },
+];
+
+/** Sample students for the prototype. Not real people: every card that shows one is marked "Sample". */
+export type MatchStudent = {
+  id: string;
+  nickname: string;
+  year: string;
+  activities: string[];
+  /** What they typed under "Something else", if anything. */
+  other?: string;
+  groupSize: string;
+  place: string;
+  times: string[];
+  chat: string;
 };
+
+export const sampleMatchStudents: MatchStudent[] = [
+  { id: "mika", nickname: "Mika", year: "1st year", activities: ["study", "paskuhan"], other: "badminton on weekends", groupSize: "small", place: "campus", times: ["wd-pm", "weekend"], chat: "some" },
+  { id: "jun", nickname: "Jun", year: "3rd year", activities: ["study", "walkout"], other: "photography walks around campus", groupSize: "one", place: "campus", times: ["wd-am", "wd-pm"], chat: "quiet" },
+  { id: "ria", nickname: "Ria", year: "2nd year", activities: ["study"], other: "trying food spots near campus", groupSize: "one", place: "online", times: ["wd-eve"], chat: "some" },
+  { id: "kai", nickname: "Kai", year: "4th year", activities: ["paskuhan", "walkout"], other: "playing basketball after class", groupSize: "small", place: "any", times: ["wd-pm", "weekend"], chat: "lots" },
+  { id: "bea", nickname: "Bea", year: "2nd year", activities: ["paskuhan"], other: "learning guitar together", groupSize: "small", place: "campus", times: ["weekend"], chat: "lots" },
+  { id: "nico", nickname: "Nico", year: "1st year", activities: ["walkout", "study"], other: "board games and card games", groupSize: "small", place: "any", times: ["wd-eve", "weekend"], chat: "some" },
+  { id: "sam", nickname: "Sam", year: "5th year", activities: ["study"], other: "jogging in the mornings", groupSize: "any", place: "campus", times: ["wd-am"], chat: "quiet" },
+  { id: "lea", nickname: "Lea", year: "3rd year", activities: ["paskuhan", "walkout"], other: "volunteering for community projects", groupSize: "any", place: "any", times: ["weekend", "wd-eve"], chat: "some" },
+];
 
 /* ---------- Feature 6: Campus ---------- */
 export const campusTypes = [
